@@ -84,9 +84,60 @@ and it is used to check [knox_test()] against his Table 7.7.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="va">kaposi_uganda</span></span>
-<span><span class="fu"><a href="knox_test.html">knox_test</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">kaposi_uganda</span>, crs <span class="op">=</span> <span class="cn">NULL</span>, ds <span class="op">=</span> <span class="fl">2</span>, dt <span class="op">=</span> <span class="fl">0</span>, sym <span class="op">=</span> <span class="fl">999</span>,</span>
-<span>          sp_link <span class="op">=</span> <span class="cn">FALSE</span>, planar_coord <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">knox</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">kaposi_uganda</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    case     x     y onset</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     1 266.8 334.3  1958</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     2 304.4 379.3  1959</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     3 265.5 315.0  1960</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     4 265.0 314.0  1960</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     5 264.2 323.0  1962</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     6 288.7 265.2  1962</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7     7 290.2 294.3  1964</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8     8 265.6 318.2  1964</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9     9 263.7 344.4  1965</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10   10 271.3 333.5  1966</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11   11 267.4 344.4  1968</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12   12 267.4 344.4  1968</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13   13 276.5 344.6  1968</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14   14 260.2 358.2  1971</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15   15 264.0 296.8  1972</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16   16 263.8 344.3  1972</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17   17 300.5 373.0  1972</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18   18 270.8 326.1  1973</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19   19 258.7 344.8  1974</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20   20 282.7 322.3  1974</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21   21 265.3 314.9  1974</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22   22 285.3 261.0  1974</span>
+<span class="r-in"><span><span class="fu"><a href="knox_test.html">knox_test</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">kaposi_uganda</span>, crs <span class="op">=</span> <span class="cn">NULL</span>, ds <span class="op">=</span> <span class="fl">2</span>, dt <span class="op">=</span> <span class="fl">0</span>, sym <span class="op">=</span> <span class="fl">999</span>,</span></span>
+<span class="r-in"><span>          sp_link <span class="op">=</span> <span class="cn">FALSE</span>, planar_coord <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">$</span><span class="va">knox</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $knox</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $p_value</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.032</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $RR</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6.55082</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $expected</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.3246753</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $RR_expected</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 6.16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $p_poisson</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0.02352772</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $pairs</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 231</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $pairs_space</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $pairs_time</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] 15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+</code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

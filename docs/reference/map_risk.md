@@ -38,4 +38,5 @@ Felipe Antonio Dzul Manzanilla <felipe.dzul.m@gmail.com>
 
 ``` r
 1+1
+#> [1] 2
 ```

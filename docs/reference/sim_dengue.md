@@ -84,5 +84,29 @@ epidemiological weeks 36 to 42. The script that makes them is
 
 ``` r
 head(sim_dengue)
+#>      VEC_ID  ANO SEM FEC_INI_SIGNOS_SINT IDE_EDA_ANO IDE_SEX CVE_EDO_RES
+#> 1 SIM000001 2019   1          2019-01-01          17       1          14
+#> 2 SIM000002 2019   1          2019-01-03          16       1          14
+#> 3 SIM000003 2019   2          2019-01-07          31       2          14
+#> 4 SIM000004 2019   4          2019-01-21          19       1          14
+#> 5 SIM000005 2019   4          2019-01-24          14       1          14
+#> 6 SIM000006 2019   4          2019-01-24          14       1          14
+#>   DES_EDO_RES CVE_MPO_RES DES_MPO_RES ESTATUS_CASO              DES_DIAG_FINAL
+#> 1     JALISCO          39 GUADALAJARA            1             DENGUE NO GRAVE
+#> 2     JALISCO         120     ZAPOPAN            1 DENGUE CON SIGNOS DE ALARMA
+#> 3     JALISCO         120     ZAPOPAN            2             DENGUE NO GRAVE
+#> 4     JALISCO         120     ZAPOPAN            2             DENGUE NO GRAVE
+#> 5     JALISCO          39 GUADALAJARA            2             DENGUE NO GRAVE
+#> 6     JALISCO         120     ZAPOPAN            1             DENGUE NO GRAVE
+#>   DENGUE_SER_TRIPLEX      long      lat
+#> 1               <NA> -103.3142 20.69412
+#> 2               <NA> -103.4478 20.71234
+#> 3               <NA> -103.4042 20.62231
+#> 4               <NA> -103.4496 20.76094
+#> 5             DENV-2 -103.3729 20.65089
+#> 6               <NA> -103.4531 20.72249
 table(sim_dengue$ANO)
+#> 
+#> 2019 2020 2021 2022 2023 2024 
+#> 1413  414  259  597 1139 1680 
 ```

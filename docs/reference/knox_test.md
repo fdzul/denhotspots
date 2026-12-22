@@ -149,4 +149,31 @@ Felipe Antonio Dzul Manzanilla <felipe.dzul.m@gmail.com>
 k <- knox_test(x = kaposi_uganda, crs = NULL, ds = 5, dt = 0, sym = 999,
                sp_link = FALSE, planar_coord = TRUE)
 k$knox
+#> $knox
+#> [1] 2
+#> 
+#> $p_value
+#> [1] 0.174
+#> 
+#> $RR
+#> [1] 2.436585
+#> 
+#> $expected
+#> [1] 0.8441558
+#> 
+#> $RR_expected
+#> [1] 2.369231
+#> 
+#> $p_poisson
+#> [1] 0.1305701
+#> 
+#> $pairs
+#> [1] 231
+#> 
+#> $pairs_space
+#> [1] 13
+#> 
+#> $pairs_time
+#> [1] 15
+#> 
 ```

@@ -27,4 +27,5 @@ a sf object. The municipality with the dengue cases by year.
 
 ``` r
 1+1
+#> [1] 2
 ```

@@ -126,8 +126,33 @@ follows a seasonal curve with the peak in the epidemiological weeks 36 to
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">sim_dengue</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">sim_dengue</span><span class="op">$</span><span class="va">ANO</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">sim_dengue</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      VEC_ID  ANO SEM FEC_INI_SIGNOS_SINT IDE_EDA_ANO IDE_SEX CVE_EDO_RES</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 SIM000001 2019   1          2019-01-01          17       1          14</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 SIM000002 2019   1          2019-01-03          16       1          14</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 SIM000003 2019   2          2019-01-07          31       2          14</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 SIM000004 2019   4          2019-01-21          19       1          14</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 SIM000005 2019   4          2019-01-24          14       1          14</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6 SIM000006 2019   4          2019-01-24          14       1          14</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   DES_EDO_RES CVE_MPO_RES DES_MPO_RES ESTATUS_CASO              DES_DIAG_FINAL</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     JALISCO          39 GUADALAJARA            1             DENGUE NO GRAVE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     JALISCO         120     ZAPOPAN            1 DENGUE CON SIGNOS DE ALARMA</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     JALISCO         120     ZAPOPAN            2             DENGUE NO GRAVE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     JALISCO         120     ZAPOPAN            2             DENGUE NO GRAVE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     JALISCO          39 GUADALAJARA            2             DENGUE NO GRAVE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     JALISCO         120     ZAPOPAN            1             DENGUE NO GRAVE</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   DENGUE_SER_TRIPLEX      long      lat</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1               &lt;NA&gt; -103.3142 20.69412</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2               &lt;NA&gt; -103.4478 20.71234</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3               &lt;NA&gt; -103.4042 20.62231</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4               &lt;NA&gt; -103.4496 20.76094</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5             DENV-2 -103.3729 20.65089</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6               &lt;NA&gt; -103.4531 20.72249</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/table.html" class="external-link">table</a></span><span class="op">(</span><span class="va">sim_dengue</span><span class="op">$</span><span class="va">ANO</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2019 2020 2021 2022 2023 2024 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1413  414  259  597 1139 1680 </span>
+</code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

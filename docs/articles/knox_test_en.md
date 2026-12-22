@@ -155,7 +155,7 @@ makes this map directly from the geocoded dataset:
 \
 [`transmission_chains_map`](https://fdzul.github.io/denhotspots/reference/transmission_chains_map.md)`(``geocoded_dataset ``=`` ``sim_dengue``,`\
 `                        cve_edo ``=`` ``"14"``, locality ``=`` ``"Guadalajara"``,`\
-`                        dengue_cases ``=`` ``"Probable"``)`
+`                        case_status ``=`` ``"Probable"``)`
 
 ## 4. The chains by season
 

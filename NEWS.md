@@ -5,6 +5,35 @@
   `transmission_chains_map()` and `space_time_link_map()` use it instead of
   `"+proj=eqc"`, which lengthens the distances up to 7 % at the latitude of
   Guadalajara. `knox_test()` also returns the `crs` it used.
+* `transmission_chains_map()` has the arguments `spatial_scale`,
+  `temporal_scale` and `n_sim` (spatial and temporal scales and permutations
+  of the Knox test), which were fixed in the code (400 m, 20 days, 1000); the
+  defaults are now 400 m, 21 days and 999 permutations, the same as
+  `densnv::mp_active_foci()`.
+* `transmission_chains_map()` uses the argument names shared with
+  `densnv::mp_active_foci()`: `case_status` (was `dengue_cases`),
+  `spatial_scale` and `temporal_scale` (their abbreviations `ds` and `dt`
+  are also accepted), `n_sim` (was `sym`) and `active_transmission_days`
+  (was `active_days`). The old names still work, with a deprecation warning.
+* `transmission_chains_map()` has the argument `map_engine` (`"mapview"`, default,
+  `"leaflet"` or `"mapgl"`), with the map style of `densnv::mp_active_foci()`:
+  five basemaps that can be turned on and off, the layers in a collapsible
+  control, one legend per layer, popups and a button to return to the state or
+  locality; no basemap needs an API key. In the mapview map the chains are
+  drawn with the colour of each week given directly (mapview's `zcol` changed
+  the colours when some weeks were absent).
+* `transmission_chains_map()`: `case_status` (before `dengue_cases`) now filters the cases of the
+  transmission chains (Knox test and links) in any combination of "Probable"
+  (1), "Confirmado" (2) and "Descartado" (3), default probable and confirmed;
+  before, "Probable" and "Confirmado" gave the same chains. The layers of the
+  accumulated probable and confirmed cases are always mapped. Discarded cases
+  (`ESTATUS_CASO` 3) are no longer counted as probable. Each layer has its own
+  legend, shown or hidden with the layer.
+* `transmission_chains_map()`: the layer of active transmission uses the
+  probable and confirmed cases with onset in the `active_transmission_days` days (default
+  28: 21 days of incubation plus one week) up to `ref_date` (default, the last
+  date of onset of the report). Before, it used the epidemiological weeks of
+  the computer's date, with no year.
 * `knox_test()` now computes the Knox test itself (with a spatial index, much
   faster) and no longer depends on the knox package. The Monte Carlo
   `p_value` is now `(m + 1) / (sym + 1)` (before it could be 0), and the

@@ -179,7 +179,7 @@ geocodificada:
 ``` r
 transmission_chains_map(geocoded_dataset = sim_dengue,
                         cve_edo = "14", locality = "Guadalajara",
-                        dengue_cases = "Probable")
+                        case_status = "Probable")
 ```
 
 ## 4. Las cadenas por temporada
