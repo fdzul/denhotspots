@@ -44,12 +44,13 @@ Viviendas de los 22 pacientes, coloreadas por año de inicio.
 
 ## 2. Una prueba de Knox
 
-Las coordenadas ya son planas (km), así que `planar_coord = TRUE` y `ds`
-va en km; el inicio es el año, así que `dt = 0` significa “el mismo
-año”. Con `crs = NULL` la función no construye el mapa de los vínculos.
+Las coordenadas ya son planas (km), así que `planar_coord = TRUE` y
+`spatial_scale` va en km; el inicio es el año, así que
+`temporal_scale = 0` significa “el mismo año”. Con `crs = NULL` la
+función no construye el mapa de los vínculos.
 
 \
-`k`` ``<-`` `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``kaposi_uganda``, crs ``=`` ``NULL``, ds ``=`` ``2``, dt ``=`` ``0``, sym ``=`` ``9999``,`\
+`k`` ``<-`` `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``kaposi_uganda``, crs ``=`` ``NULL``, spatial_scale ``=`` ``2``, temporal_scale ``=`` ``0``, n_sim ``=`` ``9999``,`\
 `               sp_link ``=`` ``FALSE``, planar_coord ``=`` ``TRUE``)`\
 `k``$``knox`\
 `#> $knox`\
@@ -92,8 +93,8 @@ Las 25 pruebas:
 \
 `grid`` ``<-`` `[`expand.grid`](https://rdrr.io/r/base/expand.grid.html)`(``ds ``=`` ``1``:``5``, dt ``=`` ``0``:``4``)`\
 `tests`` ``<-`` `[`lapply`](https://rdrr.io/r/base/lapply.html)`(`[`seq_len`](https://rdrr.io/r/base/seq.html)`(`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``grid``)``)``, ``function``(``i``)`` ``{`\
-`    `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``kaposi_uganda``, crs ``=`` ``NULL``, ds ``=`` ``grid``$``ds``[``i``]``, dt ``=`` ``grid``$``dt``[``i``]``,`\
-`              sym ``=`` ``9999``, sp_link ``=`` ``FALSE``, planar_coord ``=`` ``TRUE``)``$``knox`\
+`    `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``kaposi_uganda``, crs ``=`` ``NULL``, spatial_scale ``=`` ``grid``$``ds``[``i``]``, temporal_scale ``=`` ``grid``$``dt``[``i``]``,`\
+`              n_sim ``=`` ``9999``, sp_link ``=`` ``FALSE``, planar_coord ``=`` ``TRUE``)``$``knox`\
 `}``)`\
 `grid``$``pairs`` ``<-`` `[`sapply`](https://rdrr.io/r/base/lapply.html)`(``tests``, ``` `[[` ```, ``"knox"``)`\
 `grid``$``expected`` ``<-`` `[`sapply`](https://rdrr.io/r/base/lapply.html)`(``tests``, ``` `[[` ```, ``"expected"``)`\

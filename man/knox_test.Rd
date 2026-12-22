@@ -5,7 +5,16 @@
 \alias{knox}
 \title{Knox test of space-time interaction}
 \usage{
-knox_test(x, crs = 6372, dt, ds, sym, sp_link, planar_coord)
+knox_test(
+  x,
+  crs = 6372,
+  temporal_scale,
+  spatial_scale,
+  n_sim,
+  sp_link,
+  planar_coord,
+  ...
+)
 
 knox(...)
 }
@@ -19,14 +28,16 @@ whose distance error is below 1 % in all of Mexico (see Details). Use
 `NULL` with `planar_coord = TRUE` when the coordinates are already planar
 and no map of the links is needed.}
 
-\item{dt}{the time window: two cases are close in time when their onsets
-are at most `dt` apart (days if `onset` is a `Date`).}
+\item{temporal_scale}{the temporal scale: two cases are close in time when
+their onsets are at most `temporal_scale` apart (days if `onset` is a
+`Date`). Its abbreviation `dt` is also accepted.}
 
-\item{ds}{the space window: two cases are close in space when they are at
-most `ds` apart (units of `crs`, or of the coordinates if
-`planar_coord = TRUE`).}
+\item{spatial_scale}{the spatial scale: two cases are close in space when
+they are at most `spatial_scale` apart (units of `crs`, or of the
+coordinates if `planar_coord = TRUE`). Its abbreviation `ds` is also
+accepted.}
 
-\item{sym}{the number of Monte Carlo permutations.}
+\item{n_sim}{the number of Monte Carlo permutations (before `sym`).}
 
 \item{sp_link}{logical. If `TRUE` the space-time links are built with sp,
 else with sf.}
@@ -35,14 +46,17 @@ else with sf.}
 latitude (EPSG:4326) and are projected to `crs`; if `TRUE`, they are
 already planar coordinates.}
 
-\item{...}{arguments passed to `knox_test()`.}
+\item{...}{in `knox_test()`, the abbreviations `ds` (`spatial_scale`) and
+`dt` (`temporal_scale`), accepted as they are, and the deprecated name
+`sym` (now `n_sim`), accepted with a warning; in `knox()`, the arguments
+passed to `knox_test()`.}
 }
 \value{
 A list with four elements:
   - `knox`, a list with the test:
     \describe{
       \item{knox}{Knox statistic: number of pairs of cases close in space and time.}
-      \item{p_value}{Monte Carlo p-value, \eqn{(m + 1)/(sym + 1)}, where \eqn{m} is
+      \item{p_value}{Monte Carlo p-value, \eqn{(m + 1)/(n_sim + 1)}, where \eqn{m} is
         the number of permutations of the onsets with at least `knox` pairs.}
       \item{RR}{observed pairs divided by the mean of the permutations.}
       \item{expected}{expected pairs, `pairs_space * pairs_time / pairs` (Knox 1964; Tango 2010).}
@@ -66,10 +80,11 @@ Tests whether the cases are closer in space and time than
   transmission chains).
 }
 \details{
-Two cases are close in space when their distance is at most `ds`,
-  and close in time when their onsets are at most `dt` apart, as in the
+Two cases are close in space when their distance is at most
+  `spatial_scale` (`ds`), and close in time when their onsets are at most
+  `temporal_scale` (`dt`) apart, as in the
   tables of Tango (2010). The test gives two p-values: the Monte Carlo
-  p-value (the onsets are permuted among the cases `sym` times), and the
+  p-value (the onsets are permuted among the cases `n_sim` times), and the
   Poisson mid-p-value used by Knox (1964) and Tango (2010), which is an
   approximation that can be misleading when the expected number of pairs is
   not small (Barton and David 1966).
@@ -87,7 +102,7 @@ Two cases are close in space when their distance is at most `ds`,
 }
 \examples{
 # Kaposi's sarcoma in Uganda (Tango 2010, Table 7.7): 5 km and same year
-k <- knox_test(x = kaposi_uganda, crs = NULL, ds = 5, dt = 0, sym = 999,
+k <- knox_test(x = kaposi_uganda, crs = NULL, spatial_scale = 5, temporal_scale = 0, n_sim = 999,
                sp_link = FALSE, planar_coord = TRUE)
 k$knox
 }

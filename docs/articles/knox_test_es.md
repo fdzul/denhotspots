@@ -6,10 +6,11 @@ en pasar de una persona a otra. Por eso, cuando hay transmisión local,
 los casos están **más cerca en el espacio y en el tiempo** de lo
 esperado si espacio y tiempo fueran independientes. La **prueba de
 Knox** (Knox 1964) cuenta los pares de casos cercanos a la vez en el
-espacio (a menos de `ds` metros) y en el tiempo (a menos de `dt` días) y
-compara ese número con su distribución cuando las fechas se permutan al
-azar (Monte Carlo). Cada par cercano es un **vínculo espacio-temporal**,
-y los casos vinculados forman las **cadenas de transmisión**.
+espacio (a menos de `spatial_scale` metros) y en el tiempo (a menos de
+`temporal_scale` días) y compara ese número con su distribución cuando
+las fechas se permutan al azar (Monte Carlo). Cada par cercano es un
+**vínculo espacio-temporal**, y los casos vinculados forman las
+**cadenas de transmisión**.
 
 El ejemplo usa `sim_dengue`, casos geocodificados **simulados** de la
 zona metropolitana de Guadalajara; con la base geocodificada real los
@@ -41,7 +42,7 @@ de distancia menor de 1 % en México) y la prueba usa 1,000
 permutaciones.
 
 \
-`res`` ``<-`` `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``x``, crs ``=`` ``6372``, dt ``=`` ``20``, ds ``=`` ``400``, sym ``=`` ``1000``,`\
+`res`` ``<-`` `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``x``, crs ``=`` ``6372``, temporal_scale ``=`` ``20``, spatial_scale ``=`` ``400``, n_sim ``=`` ``1000``,`\
 `                 sp_link ``=`` ``FALSE``, planar_coord ``=`` ``FALSE``)`
 
 \
@@ -165,7 +166,7 @@ hace este mapa directamente desde la base geocodificada:
 `by_year`` ``<-`` `[`lapply`](https://rdrr.io/r/base/lapply.html)`(``2019``:``2024``, ``function``(``y``)`` ``{`\
 `    ``d`` ``<-`` `[`subset`](https://rdrr.io/r/base/subset.html)`(``sim_dengue``, ``ANO`` ``==`` ``y``)`\
 `    ``d`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``x ``=`` ``d``$``long``, y ``=`` ``d``$``lat``, onset ``=`` ``d``$``FEC_INI_SIGNOS_SINT``)`\
-`    ``k`` ``<-`` `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``d``, crs ``=`` ``6372``, dt ``=`` ``20``, ds ``=`` ``400``, sym ``=`` ``999``,`\
+`    ``k`` ``<-`` `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``d``, crs ``=`` ``6372``, temporal_scale ``=`` ``20``, spatial_scale ``=`` ``400``, n_sim ``=`` ``999``,`\
 `                   sp_link ``=`` ``FALSE``, planar_coord ``=`` ``FALSE``)``$``knox`\
 `    `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``year ``=`` ``y``, cases ``=`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``d``)``, links ``=`` ``k``$``knox``,`\
 `               expected ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(``k``$``expected``, ``1``)``, RR ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(``k``$``RR``, ``2``)``,`\

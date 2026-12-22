@@ -87,11 +87,11 @@ transmisión local, los casos están <strong>más cerca en el espacio y en
 el tiempo</strong> de lo esperado si espacio y tiempo fueran
 independientes. La <strong>prueba de Knox</strong> (Knox 1964) cuenta
 los pares de casos cercanos a la vez en el espacio (a menos de
-<code>ds</code> metros) y en el tiempo (a menos de <code>dt</code> días)
-y compara ese número con su distribución cuando las fechas se permutan
-al azar (Monte Carlo). Cada par cercano es un <strong>vínculo
-espacio-temporal</strong>, y los casos vinculados forman las
-<strong>cadenas de transmisión</strong>.</p>
+<code>spatial_scale</code> metros) y en el tiempo (a menos de
+<code>temporal_scale</code> días) y compara ese número con su
+distribución cuando las fechas se permutan al azar (Monte Carlo). Cada
+par cercano es un <strong>vínculo espacio-temporal</strong>, y los casos
+vinculados forman las <strong>cadenas de transmisión</strong>.</p>
 <p>El ejemplo usa <code>sim_dengue</code>, casos geocodificados
 <strong>simulados</strong> de la zona metropolitana de Guadalajara; con
 la base geocodificada real los pasos son los mismos.</p>
@@ -120,7 +120,7 @@ entre dos casos de la misma cadena); las coordenadas se proyectan
 con un error de distancia menor de 1 % en México) y la prueba usa 1,000
 permutaciones.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/knox_test.html">knox_test</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, crs <span class="op">=</span> <span class="fl">6372</span>, dt <span class="op">=</span> <span class="fl">20</span>, ds <span class="op">=</span> <span class="fl">400</span>, sym <span class="op">=</span> <span class="fl">1000</span>,</span>
+<code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/knox_test.html">knox_test</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">x</span>, crs <span class="op">=</span> <span class="fl">6372</span>, temporal_scale <span class="op">=</span> <span class="fl">20</span>, spatial_scale <span class="op">=</span> <span class="fl">400</span>, n_sim <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>                 sp_link <span class="op">=</span> <span class="cn">FALSE</span>, planar_coord <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span><span class="op">$</span><span class="va">knox</span></span>
@@ -253,7 +253,7 @@ la base geocodificada:</p>
 <code class="sourceCode R"><span><span class="va">by_year</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="fl">2019</span><span class="op">:</span><span class="fl">2024</span>, <span class="kw">function</span><span class="op">(</span><span class="va">y</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    <span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/subset.html" class="external-link">subset</a></span><span class="op">(</span><span class="va">sim_dengue</span>, <span class="va">ANO</span> <span class="op">==</span> <span class="va">y</span><span class="op">)</span></span>
 <span>    <span class="va">d</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">long</span>, y <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">lat</span>, onset <span class="op">=</span> <span class="va">d</span><span class="op">$</span><span class="va">FEC_INI_SIGNOS_SINT</span><span class="op">)</span></span>
-<span>    <span class="va">k</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/knox_test.html">knox_test</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">d</span>, crs <span class="op">=</span> <span class="fl">6372</span>, dt <span class="op">=</span> <span class="fl">20</span>, ds <span class="op">=</span> <span class="fl">400</span>, sym <span class="op">=</span> <span class="fl">999</span>,</span>
+<span>    <span class="va">k</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/knox_test.html">knox_test</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">d</span>, crs <span class="op">=</span> <span class="fl">6372</span>, temporal_scale <span class="op">=</span> <span class="fl">20</span>, spatial_scale <span class="op">=</span> <span class="fl">400</span>, n_sim <span class="op">=</span> <span class="fl">999</span>,</span>
 <span>                   sp_link <span class="op">=</span> <span class="cn">FALSE</span>, planar_coord <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">$</span><span class="va">knox</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>year <span class="op">=</span> <span class="va">y</span>, cases <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">d</span><span class="op">)</span>, links <span class="op">=</span> <span class="va">k</span><span class="op">$</span><span class="va">knox</span>,</span>
 <span>               expected <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">k</span><span class="op">$</span><span class="va">expected</span>, <span class="fl">1</span><span class="op">)</span>, RR <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">k</span><span class="op">$</span><span class="va">RR</span>, <span class="fl">2</span><span class="op">)</span>,</span>

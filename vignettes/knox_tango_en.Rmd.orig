@@ -46,12 +46,12 @@ ggplot(kaposi_uganda, aes(x, y, colour = onset)) +
 
 ## 2. One Knox test
 
-The coordinates are already planar (km), so `planar_coord = TRUE` and `ds` is
-in km; the onset is the year, so `dt = 0` means "the same year". With
+The coordinates are already planar (km), so `planar_coord = TRUE` and `spatial_scale` is
+in km; the onset is the year, so `temporal_scale = 0` means "the same year". With
 `crs = NULL` the function does not build the map of the links.
 
 ```{r one}
-k <- knox_test(x = kaposi_uganda, crs = NULL, ds = 2, dt = 0, sym = 9999,
+k <- knox_test(x = kaposi_uganda, crs = NULL, spatial_scale = 2, temporal_scale = 0, n_sim = 9999,
                sp_link = FALSE, planar_coord = TRUE)
 k$knox
 ```
@@ -69,8 +69,8 @@ The 25 tests:
 ```{r grid}
 grid <- expand.grid(ds = 1:5, dt = 0:4)
 tests <- lapply(seq_len(nrow(grid)), function(i) {
-    knox_test(x = kaposi_uganda, crs = NULL, ds = grid$ds[i], dt = grid$dt[i],
-              sym = 9999, sp_link = FALSE, planar_coord = TRUE)$knox
+    knox_test(x = kaposi_uganda, crs = NULL, spatial_scale = grid$ds[i], temporal_scale = grid$dt[i],
+              n_sim = 9999, sp_link = FALSE, planar_coord = TRUE)$knox
 })
 grid$pairs <- sapply(tests, `[[`, "knox")
 grid$expected <- sapply(tests, `[[`, "expected")

@@ -14,8 +14,8 @@ virus tarda días (los periodos de incubación extrínseco e intrínseco) en pas
 de una persona a otra. Por eso, cuando hay transmisión local, los casos están
 **más cerca en el espacio y en el tiempo** de lo esperado si espacio y tiempo
 fueran independientes. La **prueba de Knox** (Knox 1964) cuenta los pares de
-casos cercanos a la vez en el espacio (a menos de `ds` metros) y en el tiempo
-(a menos de `dt` días) y compara ese número con su distribución cuando las
+casos cercanos a la vez en el espacio (a menos de `spatial_scale` metros) y en el tiempo
+(a menos de `temporal_scale` días) y compara ese número con su distribución cuando las
 fechas se permutan al azar (Monte Carlo). Cada par cercano es un **vínculo
 espacio-temporal**, y los casos vinculados forman las **cadenas de
 transmisión**.
@@ -52,7 +52,7 @@ la prueba usa 1,000 permutaciones.
 
 
 ``` r
-res <- knox_test(x = x, crs = 6372, dt = 20, ds = 400, sym = 1000,
+res <- knox_test(x = x, crs = 6372, temporal_scale = 20, spatial_scale = 400, n_sim = 1000,
                  sp_link = FALSE, planar_coord = FALSE)
 ```
 
@@ -189,7 +189,7 @@ transmission_chains_map(geocoded_dataset = sim_dengue,
 by_year <- lapply(2019:2024, function(y) {
     d <- subset(sim_dengue, ANO == y)
     d <- data.frame(x = d$long, y = d$lat, onset = d$FEC_INI_SIGNOS_SINT)
-    k <- knox_test(x = d, crs = 6372, dt = 20, ds = 400, sym = 999,
+    k <- knox_test(x = d, crs = 6372, temporal_scale = 20, spatial_scale = 400, n_sim = 999,
                    sp_link = FALSE, planar_coord = FALSE)$knox
     data.frame(year = y, cases = nrow(d), links = k$knox,
                expected = round(k$expected, 1), RR = round(k$RR, 2),

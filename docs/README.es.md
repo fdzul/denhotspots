@@ -102,7 +102,7 @@ O la versión en desarrollo desde
 `                 time ``=`` ``"year"``, alpha ``=`` ``0.95``)`\
 \
 `# 3. interacción espacio-temporal con la prueba de Knox (20 días, 400 m)`\
-`knox_res`` ``<-`` `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``cases_knox``, crs ``=`` ``6372``, dt ``=`` ``20``, ds ``=`` ``400``, sym ``=`` ``1000``,`\
+`knox_res`` ``<-`` `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``cases_knox``, crs ``=`` ``6372``, temporal_scale ``=`` ``20``, spatial_scale ``=`` ``400``, n_sim ``=`` ``1000``,`\
 `                      sp_link ``=`` ``FALSE``, planar_coord ``=`` ``FALSE``)`
 
 Hay ejemplos más completos en los

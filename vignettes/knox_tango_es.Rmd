@@ -57,13 +57,13 @@ ggplot(kaposi_uganda, aes(x, y, colour = onset)) +
 
 ## 2. Una prueba de Knox
 
-Las coordenadas ya son planas (km), así que `planar_coord = TRUE` y `ds` va
-en km; el inicio es el año, así que `dt = 0` significa "el mismo año". Con
+Las coordenadas ya son planas (km), así que `planar_coord = TRUE` y `spatial_scale` va
+en km; el inicio es el año, así que `temporal_scale = 0` significa "el mismo año". Con
 `crs = NULL` la función no construye el mapa de los vínculos.
 
 
 ``` r
-k <- knox_test(x = kaposi_uganda, crs = NULL, ds = 2, dt = 0, sym = 9999,
+k <- knox_test(x = kaposi_uganda, crs = NULL, spatial_scale = 2, temporal_scale = 0, n_sim = 9999,
                sp_link = FALSE, planar_coord = TRUE)
 k$knox
 #> $knox
@@ -108,8 +108,8 @@ Las 25 pruebas:
 ``` r
 grid <- expand.grid(ds = 1:5, dt = 0:4)
 tests <- lapply(seq_len(nrow(grid)), function(i) {
-    knox_test(x = kaposi_uganda, crs = NULL, ds = grid$ds[i], dt = grid$dt[i],
-              sym = 9999, sp_link = FALSE, planar_coord = TRUE)$knox
+    knox_test(x = kaposi_uganda, crs = NULL, spatial_scale = grid$ds[i], temporal_scale = grid$dt[i],
+              n_sim = 9999, sp_link = FALSE, planar_coord = TRUE)$knox
 })
 grid$pairs <- sapply(tests, `[[`, "knox")
 grid$expected <- sapply(tests, `[[`, "expected")

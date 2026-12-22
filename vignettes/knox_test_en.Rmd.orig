@@ -18,7 +18,7 @@ the virus takes days (the extrinsic and intrinsic incubation periods) to
 pass from one person to the next. So, when there is local transmission,
 cases are **closer in space and time** than expected if space and time were
 independent. The **Knox test** (Knox 1964) counts the pairs of cases that
-are close in both space (less than `ds` metres) and time (less than `dt`
+are close in both space (less than `spatial_scale` metres) and time (less than `temporal_scale`
 days) and compares that number with its distribution when the dates are
 permuted at random (Monte Carlo). Each close pair is a **space-time link**,
 and the linked cases form the **transmission chains**.
@@ -51,7 +51,7 @@ chain); the coordinates are projected (`crs = 6372`, EPSG:6372 Mexico ITRF2008 /
 test uses 1,000 permutations.
 
 ```{r knox, eval = FALSE}
-res <- knox_test(x = x, crs = 6372, dt = 20, ds = 400, sym = 1000,
+res <- knox_test(x = x, crs = 6372, temporal_scale = 20, spatial_scale = 400, n_sim = 1000,
                  sp_link = FALSE, planar_coord = FALSE)
 ```
 
@@ -61,7 +61,7 @@ res <- knox_test(x = x, crs = 6372, dt = 20, ds = 400, sym = 1000,
 if (file.exists("knox-2024.rds")) {
     res <- readRDS("knox-2024.rds")
 } else {
-    res <- knox_test(x = x, crs = 6372, dt = 20, ds = 400, sym = 1000,
+    res <- knox_test(x = x, crs = 6372, temporal_scale = 20, spatial_scale = 400, n_sim = 1000,
                      sp_link = FALSE, planar_coord = FALSE)
     saveRDS(res, "knox-2024.rds")
 }
@@ -162,7 +162,7 @@ transmission_chains_map(geocoded_dataset = sim_dengue,
 by_year <- lapply(2019:2024, function(y) {
     d <- subset(sim_dengue, ANO == y)
     d <- data.frame(x = d$long, y = d$lat, onset = d$FEC_INI_SIGNOS_SINT)
-    k <- knox_test(x = d, crs = 6372, dt = 20, ds = 400, sym = 999,
+    k <- knox_test(x = d, crs = 6372, temporal_scale = 20, spatial_scale = 400, n_sim = 999,
                    sp_link = FALSE, planar_coord = FALSE)$knox
     data.frame(year = y, cases = nrow(d), links = k$knox,
                expected = round(k$expected, 1), RR = round(k$RR, 2),
@@ -178,7 +178,7 @@ if (file.exists("knox-seasons.rds")) {
     by_year <- lapply(2019:2024, function(y) {
         d <- subset(sim_dengue, ANO == y)
         d <- data.frame(x = d$long, y = d$lat, onset = d$FEC_INI_SIGNOS_SINT)
-        k <- knox_test(x = d, crs = 6372, dt = 20, ds = 400, sym = 999,
+        k <- knox_test(x = d, crs = 6372, temporal_scale = 20, spatial_scale = 400, n_sim = 999,
                        sp_link = FALSE, planar_coord = FALSE)$knox
         data.frame(year = y, cases = nrow(d), links = k$knox,
                    expected = round(k$expected, 1), RR = round(k$RR, 2),

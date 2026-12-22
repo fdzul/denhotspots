@@ -27,7 +27,7 @@ and it is used to check [knox_test()] against his Table 7.7.
 }
 \examples{
 kaposi_uganda
-knox_test(x = kaposi_uganda, crs = NULL, ds = 2, dt = 0, sym = 999,
+knox_test(x = kaposi_uganda, crs = NULL, spatial_scale = 2, temporal_scale = 0, n_sim = 999,
           sp_link = FALSE, planar_coord = TRUE)$knox
 }
 \keyword{datasets}

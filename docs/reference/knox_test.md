@@ -8,7 +8,16 @@ chains).
 ## Usage
 
 ``` r
-knox_test(x, crs = 6372, dt, ds, sym, sp_link, planar_coord)
+knox_test(
+  x,
+  crs = 6372,
+  temporal_scale,
+  spatial_scale,
+  n_sim,
+  sp_link,
+  planar_coord,
+  ...
+)
 
 knox(...)
 ```
@@ -27,20 +36,21 @@ knox(...)
   distance error is below 1 \`NULL\` with \`planar_coord = TRUE\` when
   the coordinates are already planar and no map of the links is needed.
 
-- dt:
+- temporal_scale:
 
-  the time window: two cases are close in time when their onsets are at
-  most \`dt\` apart (days if \`onset\` is a \`Date\`).
+  the temporal scale: two cases are close in time when their onsets are
+  at most \`temporal_scale\` apart (days if \`onset\` is a \`Date\`).
+  Its abbreviation \`dt\` is also accepted.
 
-- ds:
+- spatial_scale:
 
-  the space window: two cases are close in space when they are at most
-  \`ds\` apart (units of \`crs\`, or of the coordinates if
-  \`planar_coord = TRUE\`).
+  the spatial scale: two cases are close in space when they are at most
+  \`spatial_scale\` apart (units of \`crs\`, or of the coordinates if
+  \`planar_coord = TRUE\`). Its abbreviation \`ds\` is also accepted.
 
-- sym:
+- n_sim:
 
-  the number of Monte Carlo permutations.
+  the number of Monte Carlo permutations (before \`sym\`).
 
 - sp_link:
 
@@ -55,7 +65,10 @@ knox(...)
 
 - ...:
 
-  arguments passed to \`knox_test()\`.
+  in \`knox_test()\`, the abbreviations \`ds\` (\`spatial_scale\`) and
+  \`dt\` (\`temporal_scale\`), accepted as they are, and the deprecated
+  name \`sym\` (now \`n_sim\`), accepted with a warning; in \`knox()\`,
+  the arguments passed to \`knox_test()\`.
 
 ## Value
 
@@ -67,7 +80,7 @@ A list with four elements: - \`knox\`, a list with the test:
 
 - p_value:
 
-  Monte Carlo p-value, \\((m + 1)/(sym + 1)\\), where \\(m\\) is the
+  Monte Carlo p-value, \\((m + 1)/(n_sim + 1)\\), where \\(m\\) is the
   number of permutations of the onsets with at least \`knox\` pairs.
 
 - RR:
@@ -108,11 +121,12 @@ projection used for the distances.
 
 ## Details
 
-Two cases are close in space when their distance is at most \`ds\`, and
-close in time when their onsets are at most \`dt\` apart, as in the
-tables of Tango (2010). The test gives two p-values: the Monte Carlo
-p-value (the onsets are permuted among the cases \`sym\` times), and the
-Poisson mid-p-value used by Knox (1964) and Tango (2010), which is an
+Two cases are close in space when their distance is at most
+\`spatial_scale\` (\`ds\`), and close in time when their onsets are at
+most \`temporal_scale\` (\`dt\`) apart, as in the tables of Tango
+(2010). The test gives two p-values: the Monte Carlo p-value (the onsets
+are permuted among the cases \`n_sim\` times), and the Poisson
+mid-p-value used by Knox (1964) and Tango (2010), which is an
 approximation that can be misleading when the expected number of pairs
 is not small (Barton and David 1966).
 
@@ -146,7 +160,7 @@ Felipe Antonio Dzul Manzanilla <felipe.dzul.m@gmail.com>
 
 ``` r
 # Kaposi's sarcoma in Uganda (Tango 2010, Table 7.7): 5 km and same year
-k <- knox_test(x = kaposi_uganda, crs = NULL, ds = 5, dt = 0, sym = 999,
+k <- knox_test(x = kaposi_uganda, crs = NULL, spatial_scale = 5, temporal_scale = 0, n_sim = 999,
                sp_link = FALSE, planar_coord = TRUE)
 k$knox
 #> $knox

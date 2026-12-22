@@ -1,5 +1,9 @@
 # denhotspots (development version)
 
+* `knox_test()` uses the argument names shared with `transmission_chains_map()`
+  and `densnv::mp_active_foci()`: `spatial_scale` and `temporal_scale` (their
+  abbreviations `ds` and `dt` are still accepted) and `n_sim` (was `sym`;
+  `sym` still works, with a deprecation warning). The results do not change.
 * `knox_test()` measures the distances in EPSG:6372 (Mexico ITRF2008 / LCC) by
   default (`crs = 6372`), with an error below 1 % in Mexico; the articles,
   `transmission_chains_map()` and `space_time_link_map()` use it instead of

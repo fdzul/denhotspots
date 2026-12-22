@@ -132,9 +132,9 @@ transmission_chains_map <-function(geocoded_dataset,
     # Step 3. apply the knox test
     knox_res <- knox_test(x = x,
                                   crs = 6372,
-                                  ds = spatial_scale,   # metres
-                                  dt = temporal_scale,  # days
-                                  sym = n_sim,
+                                  spatial_scale = spatial_scale,    # metres
+                                  temporal_scale = temporal_scale,  # days
+                                  n_sim = n_sim,
                                   sp_link = FALSE, # for sf
                                   planar_coord = FALSE)
     # Step 4. calculate the week factor ####

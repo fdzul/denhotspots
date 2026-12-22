@@ -2,7 +2,7 @@
 # Knox test for the 22 patients with Kaposi's sarcoma in Uganda.
 
 knox_tango <- function(ds, dt) {
-    knox_test(x = kaposi_uganda, crs = NULL, ds = ds, dt = dt, sym = 99,
+    knox_test(x = kaposi_uganda, crs = NULL, spatial_scale = ds, temporal_scale = dt, n_sim = 99,
               sp_link = FALSE, planar_coord = TRUE)$knox
 }
 
@@ -46,8 +46,25 @@ test_that("the Monte Carlo p-value is never 0", {
 })
 
 test_that("knox_test() returns the space-time links", {
-    k <- knox_test(x = kaposi_uganda, crs = NULL, ds = 2, dt = 0, sym = 9,
+    k <- knox_test(x = kaposi_uganda, crs = NULL, spatial_scale = 2, temporal_scale = 0, n_sim = 9,
                    sp_link = FALSE, planar_coord = TRUE)
     expect_equal(nrow(k$st_link), k$knox$knox)
     expect_null(k$space_time_link)
+})
+
+test_that("the deprecated name sym still works, with a warning", {
+    expect_warning(k <- knox_test(x = kaposi_uganda, crs = NULL, spatial_scale = 2, temporal_scale = 0,
+                                  sym = 9, sp_link = FALSE, planar_coord = TRUE),
+                   "deprecated")
+    expect_equal(k$knox$knox,
+                 knox_test(x = kaposi_uganda, crs = NULL, spatial_scale = 2, temporal_scale = 0, n_sim = 9,
+                           sp_link = FALSE, planar_coord = TRUE)$knox$knox)
+})
+
+test_that("the abbreviations ds and dt give the same test", {
+    expect_equal(knox_test(x = kaposi_uganda, crs = NULL, ds = 2, dt = 0, n_sim = 9,
+                           sp_link = FALSE, planar_coord = TRUE)$knox,
+                 knox_test(x = kaposi_uganda, crs = NULL, spatial_scale = 2,
+                           temporal_scale = 0, n_sim = 9,
+                           sp_link = FALSE, planar_coord = TRUE)$knox)
 })

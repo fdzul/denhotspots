@@ -12,12 +12,14 @@
 #'   whose distance error is below 1 % in all of Mexico (see Details). Use
 #'   `NULL` with `planar_coord = TRUE` when the coordinates are already planar
 #'   and no map of the links is needed.
-#' @param dt the time window: two cases are close in time when their onsets
-#'   are at most `dt` apart (days if `onset` is a `Date`).
-#' @param ds the space window: two cases are close in space when they are at
-#'   most `ds` apart (units of `crs`, or of the coordinates if
-#'   `planar_coord = TRUE`).
-#' @param sym the number of Monte Carlo permutations.
+#' @param temporal_scale the temporal scale: two cases are close in time when
+#'   their onsets are at most `temporal_scale` apart (days if `onset` is a
+#'   `Date`). Its abbreviation `dt` is also accepted.
+#' @param spatial_scale the spatial scale: two cases are close in space when
+#'   they are at most `spatial_scale` apart (units of `crs`, or of the
+#'   coordinates if `planar_coord = TRUE`). Its abbreviation `ds` is also
+#'   accepted.
+#' @param n_sim the number of Monte Carlo permutations (before `sym`).
 #' @param sp_link logical. If `TRUE` the space-time links are built with sp,
 #'   else with sf.
 #' @param planar_coord logical. If `FALSE`, `x` and `y` are longitude and
@@ -27,7 +29,7 @@
 #'   - `knox`, a list with the test:
 #'     \describe{
 #'       \item{knox}{Knox statistic: number of pairs of cases close in space and time.}
-#'       \item{p_value}{Monte Carlo p-value, \eqn{(m + 1)/(sym + 1)}, where \eqn{m} is
+#'       \item{p_value}{Monte Carlo p-value, \eqn{(m + 1)/(n_sim + 1)}, where \eqn{m} is
 #'         the number of permutations of the onsets with at least `knox` pairs.}
 #'       \item{RR}{observed pairs divided by the mean of the permutations.}
 #'       \item{expected}{expected pairs, `pairs_space * pairs_time / pairs` (Knox 1964; Tango 2010).}
@@ -51,10 +53,11 @@
 #'   *Journal of the Royal Statistical Society, Series C*, 13(1), 25-30.
 #'
 #'   Tango T (2010). *Statistical Methods for Disease Clustering*. Springer.
-#' @details Two cases are close in space when their distance is at most `ds`,
-#'   and close in time when their onsets are at most `dt` apart, as in the
+#' @details Two cases are close in space when their distance is at most
+#'   `spatial_scale` (`ds`), and close in time when their onsets are at most
+#'   `temporal_scale` (`dt`) apart, as in the
 #'   tables of Tango (2010). The test gives two p-values: the Monte Carlo
-#'   p-value (the onsets are permuted among the cases `sym` times), and the
+#'   p-value (the onsets are permuted among the cases `n_sim` times), and the
 #'   Poisson mid-p-value used by Knox (1964) and Tango (2010), which is an
 #'   approximation that can be misleading when the expected number of pairs is
 #'   not small (Barton and David 1966).
@@ -67,10 +70,27 @@
 #'   latitude of Guadalajara.
 #' @examples
 #' # Kaposi's sarcoma in Uganda (Tango 2010, Table 7.7): 5 km and same year
-#' k <- knox_test(x = kaposi_uganda, crs = NULL, ds = 5, dt = 0, sym = 999,
+#' k <- knox_test(x = kaposi_uganda, crs = NULL, spatial_scale = 5, temporal_scale = 0, n_sim = 999,
 #'                sp_link = FALSE, planar_coord = TRUE)
 #' k$knox
-knox_test <- function(x, crs = 6372, dt, ds, sym, sp_link, planar_coord){
+knox_test <- function(x, crs = 6372, temporal_scale, spatial_scale, n_sim, sp_link,
+                      planar_coord, ...){
+    # step 0. abbreviations and deprecated argument name (homogenised names,
+    # 22 Dec 2026) ####
+    dots <- list(...)
+    if("ds" %in% names(dots)) spatial_scale  <- dots$ds
+    if("dt" %in% names(dots)) temporal_scale <- dots$dt
+    dots$ds <- NULL
+    dots$dt <- NULL
+    if("sym" %in% names(dots)){
+        warning("'sym' is deprecated; use 'n_sim'.", call. = FALSE)
+        n_sim <- dots$sym
+        dots$sym <- NULL
+    }
+    if(length(dots) > 0){
+        stop("unused argument(s): ", paste(names(dots), collapse = ", "))
+    }
+
     # step 1. project the coordinates ####
     if(planar_coord == FALSE){
         x <- x |>
@@ -85,7 +105,7 @@ knox_test <- function(x, crs = 6372, dt, ds, sym, sp_link, planar_coord){
     # step 2. Knox test (Monte Carlo and Poisson) ####
     set.seed(123456)
     res <- .knox_core(x = x$x, y = x$y, time = x$onset,
-                      ds = ds, dt = dt, sym = sym)
+                      ds = spatial_scale, dt = temporal_scale, n_sim = n_sim)
     knox <- res$stat
 
     # step 3. the origin-destination dataset of the space-time links ####
@@ -130,7 +150,7 @@ knox_test <- function(x, crs = 6372, dt, ds, sym, sp_link, planar_coord){
 # Knox statistic, Monte Carlo and Poisson p-values, and the pairs of cases
 # close in space and time. Only the pairs close in space are kept (a spatial
 # index finds them), so the permutations do not need the n x n matrices.
-.knox_core <- function(x, y, time, ds, dt, sym) {
+.knox_core <- function(x, y, time, ds, dt, n_sim) {
     time <- as.numeric(time)
     n <- length(time)
     pts <- sf::st_as_sf(data.frame(x = x, y = y), coords = c("x", "y"))
@@ -149,14 +169,14 @@ knox_test <- function(x, crs = 6372, dt, ds, sym, sp_link, planar_coord){
 
     close <- abs(time[i] - time[j]) <= dt
     obs <- sum(close)
-    sims <- vapply(seq_len(sym), function(k) {
+    sims <- vapply(seq_len(n_sim), function(k) {
         tp <- sample(time)
         sum(abs(tp[i] - tp[j]) <= dt)
     }, numeric(1))
     expected <- pairs_space * pairs_time / pairs
 
     list(stat = list(knox = obs,
-                     p_value = (sum(sims >= obs) + 1) / (sym + 1),
+                     p_value = (sum(sims >= obs) + 1) / (n_sim + 1),
                      RR = obs / mean(sims),
                      expected = expected,
                      RR_expected = obs / expected,
@@ -170,7 +190,10 @@ knox_test <- function(x, crs = 6372, dt, ds, sym, sp_link, planar_coord){
 
 
 #' @rdname knox_test
-#' @param ... arguments passed to `knox_test()`.
+#' @param ... in `knox_test()`, the abbreviations `ds` (`spatial_scale`) and
+#'   `dt` (`temporal_scale`), accepted as they are, and the deprecated name
+#'   `sym` (now `n_sim`), accepted with a warning; in `knox()`, the arguments
+#'   passed to `knox_test()`.
 #' @details `knox()` is the former name of `knox_test()`; it still works but it
 #'   is deprecated, because it has the same name as the function of the knox
 #'   package.

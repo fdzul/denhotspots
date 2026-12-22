@@ -44,11 +44,12 @@ Homes of the 22 patients, coloured by year of onset.
 ## 2. One Knox test
 
 The coordinates are already planar (km), so `planar_coord = TRUE` and
-`ds` is in km; the onset is the year, so `dt = 0` means “the same year”.
-With `crs = NULL` the function does not build the map of the links.
+`spatial_scale` is in km; the onset is the year, so `temporal_scale = 0`
+means “the same year”. With `crs = NULL` the function does not build the
+map of the links.
 
 \
-`k`` ``<-`` `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``kaposi_uganda``, crs ``=`` ``NULL``, ds ``=`` ``2``, dt ``=`` ``0``, sym ``=`` ``9999``,`\
+`k`` ``<-`` `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``kaposi_uganda``, crs ``=`` ``NULL``, spatial_scale ``=`` ``2``, temporal_scale ``=`` ``0``, n_sim ``=`` ``9999``,`\
 `               sp_link ``=`` ``FALSE``, planar_coord ``=`` ``TRUE``)`\
 `k``$``knox`\
 `#> $knox`\
@@ -92,8 +93,8 @@ The 25 tests:
 \
 `grid`` ``<-`` `[`expand.grid`](https://rdrr.io/r/base/expand.grid.html)`(``ds ``=`` ``1``:``5``, dt ``=`` ``0``:``4``)`\
 `tests`` ``<-`` `[`lapply`](https://rdrr.io/r/base/lapply.html)`(`[`seq_len`](https://rdrr.io/r/base/seq.html)`(`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``grid``)``)``, ``function``(``i``)`` ``{`\
-`    `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``kaposi_uganda``, crs ``=`` ``NULL``, ds ``=`` ``grid``$``ds``[``i``]``, dt ``=`` ``grid``$``dt``[``i``]``,`\
-`              sym ``=`` ``9999``, sp_link ``=`` ``FALSE``, planar_coord ``=`` ``TRUE``)``$``knox`\
+`    `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``kaposi_uganda``, crs ``=`` ``NULL``, spatial_scale ``=`` ``grid``$``ds``[``i``]``, temporal_scale ``=`` ``grid``$``dt``[``i``]``,`\
+`              n_sim ``=`` ``9999``, sp_link ``=`` ``FALSE``, planar_coord ``=`` ``TRUE``)``$``knox`\
 `}``)`\
 `grid``$``pairs`` ``<-`` `[`sapply`](https://rdrr.io/r/base/lapply.html)`(``tests``, ``` `[[` ```, ``"knox"``)`\
 `grid``$``expected`` ``<-`` `[`sapply`](https://rdrr.io/r/base/lapply.html)`(``tests``, ``` `[[` ```, ``"expected"``)`\

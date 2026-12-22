@@ -3,6 +3,14 @@
 ## denhotspots (development version)
 
 - [`knox_test()`](https://fdzul.github.io/denhotspots/reference/knox_test.md)
+  uses the argument names shared with
+  [`transmission_chains_map()`](https://fdzul.github.io/denhotspots/reference/transmission_chains_map.md)
+  and
+  [`densnv::mp_active_foci()`](https://fdzul.github.io/densnv/reference/mp_active_foci.html):
+  `spatial_scale` and `temporal_scale` (their abbreviations `ds` and
+  `dt` are still accepted) and `n_sim` (was `sym`; `sym` still works,
+  with a deprecation warning). The results do not change.
+- [`knox_test()`](https://fdzul.github.io/denhotspots/reference/knox_test.md)
   measures the distances in EPSG:6372 (Mexico ITRF2008 / LCC) by default
   (`crs = 6372`), with an error below 1 % in Mexico; the articles,
   [`transmission_chains_map()`](https://fdzul.github.io/denhotspots/reference/transmission_chains_map.md)

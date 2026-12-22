@@ -67,6 +67,6 @@
 #'   Springer, Table 7.1 (data from McHardy et al. 1984).
 #' @examples
 #' kaposi_uganda
-#' knox_test(x = kaposi_uganda, crs = NULL, ds = 2, dt = 0, sym = 999,
+#' knox_test(x = kaposi_uganda, crs = NULL, spatial_scale = 2, temporal_scale = 0, n_sim = 999,
 #'           sp_link = FALSE, planar_coord = TRUE)$knox
 "kaposi_uganda"
