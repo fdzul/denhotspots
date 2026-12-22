@@ -34,7 +34,7 @@ space_time_link_map <- function(x,
                                                                                      ifelse(week > 45 & week <= 53, "46-53",
                                                                                             NA))))))))) %>%
         sf::st_as_sf(coords = c("x", "y"),
-                     crs = "+proj=eqc") %>%
+                     crs = if (is.null(x$crs)) 6372 else x$crs) %>%
         sf::st_transform(crs = 4326)
 
     # Step 3.1 load the Space-Time link ####

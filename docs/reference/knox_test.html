@@ -60,7 +60,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">knox_test</span><span class="op">(</span><span class="va">x</span>, <span class="va">crs</span>, <span class="va">dt</span>, <span class="va">ds</span>, <span class="va">sym</span>, <span class="va">sp_link</span>, <span class="va">planar_coord</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">knox_test</span><span class="op">(</span><span class="va">x</span>, crs <span class="op">=</span> <span class="fl">6372</span>, <span class="va">dt</span>, <span class="va">ds</span>, <span class="va">sym</span>, <span class="va">sp_link</span>, <span class="va">planar_coord</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">knox</span><span class="op">(</span><span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -75,8 +75,11 @@ date of onset of symptoms (`onset`, a `Date` or a number).</p></dd>
 
 
 <dt id="arg-crs">crs<a class="anchor" aria-label="anchor" href="#arg-crs"></a></dt>
-<dd><p>the projected coordinate reference system used to measure the
-distances (for example `"+proj=eqc"`, in metres).</p></dd>
+<dd><p>the projected coordinate reference system, in metres, used to
+measure the distances. Default 6372 (EPSG:6372, Mexico ITRF2008 / LCC),
+whose distance error is below 1 <!-- % in all of Mexico (see Details). Use -->
+`NULL` with `planar_coord = TRUE` when the coordinates are already planar
+and no map of the links is needed.</p></dd>
 
 
 <dt id="arg-dt">dt<a class="anchor" aria-label="anchor" href="#arg-dt"></a></dt>
@@ -145,7 +148,8 @@ already planar coordinates.</p></dd>
     coordinates of its two cases (`Xo`, `Yo`, `Xd`, `Yd`).
   - `x`, the cases with the planar coordinates.
   - `space_time_link`, an sf object (LINESTRING, EPSG:4326) with the
-    space-time links.</p>
+    space-time links.
+  - `crs`, the projection used for the distances.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -156,6 +160,12 @@ already planar coordinates.</p></dd>
   Poisson mid-p-value used by Knox (1964) and Tango (2010), which is an
   approximation that can be misleading when the expected number of pairs is
   not small (Barton and David 1966).</p>
+<p>The default projection, EPSG:6372, keeps the distances within 1 <!-- % of the -->
+  distances on the ground in the dengue areas of Mexico (Tapachula +0.57 <!-- %, -->
+  Oaxaca +0.07 <!-- %, Guadalajara -0.43 %, Merida -0.45 %, Monterrey -0.48 %, -->
+  Hermosillo -0.07 <!-- %, Tijuana +0.71 %), whereas Web Mercator (EPSG:3857) -->
+  lengthens them by 3.5 <!-- % to 18.6 % and `"+proj=eqc"` by up to 7 % at the -->
+  latitude of Guadalajara.</p>
 <p>`knox()` is the former name of `knox_test()`; it still works but it
   is deprecated, because it has the same name as the function of the knox
   package.</p>

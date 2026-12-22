@@ -8,7 +8,7 @@ chains).
 ## Usage
 
 ``` r
-knox_test(x, crs, dt, ds, sym, sp_link, planar_coord)
+knox_test(x, crs = 6372, dt, ds, sym, sp_link, planar_coord)
 
 knox(...)
 ```
@@ -22,8 +22,10 @@ knox(...)
 
 - crs:
 
-  the projected coordinate reference system used to measure the
-  distances (for example \`"+proj=eqc"\`, in metres).
+  the projected coordinate reference system, in metres, used to measure
+  the distances. Default 6372 (EPSG:6372, Mexico ITRF2008 / LCC), whose
+  distance error is below 1 \`NULL\` with \`planar_coord = TRUE\` when
+  the coordinates are already planar and no map of the links is needed.
 
 - dt:
 
@@ -65,8 +67,8 @@ A list with four elements: - \`knox\`, a list with the test:
 
 - p_value:
 
-  Monte Carlo p-value, \\(m + 1)/(sym + 1)\\, where \\m\\ is the number
-  of permutations of the onsets with at least \`knox\` pairs.
+  Monte Carlo p-value, \\((m + 1)/(sym + 1)\\), where \\(m\\) is the
+  number of permutations of the onsets with at least \`knox\` pairs.
 
 - RR:
 
@@ -88,7 +90,7 @@ A list with four elements: - \`knox\`, a list with the test:
 
 - pairs:
 
-  total number of pairs of cases, \\n(n - 1)/2\\.
+  total number of pairs of cases, \\(n(n - 1)/2\\).
 
 - pairs_space:
 
@@ -101,7 +103,8 @@ A list with four elements: - \`knox\`, a list with the test:
 \- \`st_link\`, a data frame with one row per space-time link and the
 coordinates of its two cases (\`Xo\`, \`Yo\`, \`Xd\`, \`Yd\`). - \`x\`,
 the cases with the planar coordinates. - \`space_time_link\`, an sf
-object (LINESTRING, EPSG:4326) with the space-time links.
+object (LINESTRING, EPSG:4326) with the space-time links. - \`crs\`, the
+projection used for the distances.
 
 ## Details
 
@@ -112,6 +115,11 @@ p-value (the onsets are permuted among the cases \`sym\` times), and the
 Poisson mid-p-value used by Knox (1964) and Tango (2010), which is an
 approximation that can be misleading when the expected number of pairs
 is not small (Barton and David 1966).
+
+The default projection, EPSG:6372, keeps the distances within 1
+distances on the ground in the dengue areas of Mexico (Tapachula +0.57
+Oaxaca +0.07 Hermosillo -0.07 lengthens them by 3.5 latitude of
+Guadalajara.
 
 \`knox()\` is the former name of \`knox_test()\`; it still works but it
 is deprecated, because it has the same name as the function of the knox

@@ -30,7 +30,7 @@ pkg_info <- list(
         "",
         tr("# 3. space-time interaction with the Knox test (20 days, 400 m)",
            "# 3. interacción espacio-temporal con la prueba de Knox (20 días, 400 m)"),
-        "knox_res <- knox_test(x = cases_knox, crs = 4326, dt = 20, ds = 400, sym = 1000,",
+        "knox_res <- knox_test(x = cases_knox, crs = 6372, dt = 20, ds = 400, sym = 1000,",
         "                      sp_link = FALSE, planar_coord = FALSE)",
         sep = "\n"),
     sources = c(),

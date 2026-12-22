@@ -5,7 +5,7 @@
 \alias{knox}
 \title{Knox test of space-time interaction}
 \usage{
-knox_test(x, crs, dt, ds, sym, sp_link, planar_coord)
+knox_test(x, crs = 6372, dt, ds, sym, sp_link, planar_coord)
 
 knox(...)
 }
@@ -13,8 +13,11 @@ knox(...)
 \item{x}{a data frame with the coordinates of the cases (`x`, `y`) and the
 date of onset of symptoms (`onset`, a `Date` or a number).}
 
-\item{crs}{the projected coordinate reference system used to measure the
-distances (for example `"+proj=eqc"`, in metres).}
+\item{crs}{the projected coordinate reference system, in metres, used to
+measure the distances. Default 6372 (EPSG:6372, Mexico ITRF2008 / LCC),
+whose distance error is below 1 % in all of Mexico (see Details). Use
+`NULL` with `planar_coord = TRUE` when the coordinates are already planar
+and no map of the links is needed.}
 
 \item{dt}{the time window: two cases are close in time when their onsets
 are at most `dt` apart (days if `onset` is a `Date`).}
@@ -54,6 +57,7 @@ A list with four elements:
   - `x`, the cases with the planar coordinates.
   - `space_time_link`, an sf object (LINESTRING, EPSG:4326) with the
     space-time links.
+  - `crs`, the projection used for the distances.
 }
 \description{
 Tests whether the cases are closer in space and time than
@@ -69,6 +73,13 @@ Two cases are close in space when their distance is at most `ds`,
   Poisson mid-p-value used by Knox (1964) and Tango (2010), which is an
   approximation that can be misleading when the expected number of pairs is
   not small (Barton and David 1966).
+
+  The default projection, EPSG:6372, keeps the distances within 1 % of the
+  distances on the ground in the dengue areas of Mexico (Tapachula +0.57 %,
+  Oaxaca +0.07 %, Guadalajara -0.43 %, Merida -0.45 %, Monterrey -0.48 %,
+  Hermosillo -0.07 %, Tijuana +0.71 %), whereas Web Mercator (EPSG:3857)
+  lengthens them by 3.5 % to 18.6 % and `"+proj=eqc"` by up to 7 % at the
+  latitude of Guadalajara.
 
 `knox()` is the former name of `knox_test()`; it still works but it
   is deprecated, because it has the same name as the function of the knox

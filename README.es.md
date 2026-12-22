@@ -42,6 +42,7 @@ del dengue y otras enfermedades transmitidas por *Aedes* en México.
 
 | Base de datos | Descripción | Fuente |
 |:---|:---|:---|
+| [`kaposi_uganda`](https://fdzul.github.io/denhotspots/reference/kaposi_uganda.html) | Kaposi’s sarcoma in the West Nile district of Uganda | Tango T (2010). *Statistical Methods for Disease Clustering*. Springer, Table 7.1 (data from McHardy et al. 1984). |
 | [`power_laws`](https://fdzul.github.io/denhotspots/reference/power_laws.html) | Theoretical power-law distributions | [link](https://www.tandfonline.com/doi/abs/10.1080/00207390802213609) |
 | [`sim_dengue`](https://fdzul.github.io/denhotspots/reference/sim_dengue.html) | Simulated geocoded dengue cases of the metropolitan area of Guadalajara | Simulated with `data-raw/sim_dengue.R`; population of Kontur (popmex::hdx_pop2023) and localities of INEGI 2019 (rgeomex). |
 
@@ -109,7 +110,7 @@ hotspots <- gihi(x = x, gi_hi = "gi", id = "CVEGEO", dis = "DENV",
                  time = "year", alpha = 0.95)
 
 # 3. interacción espacio-temporal con la prueba de Knox (20 días, 400 m)
-knox_res <- knox_test(x = cases_knox, crs = 4326, dt = 20, ds = 400, sym = 1000,
+knox_res <- knox_test(x = cases_knox, crs = 6372, dt = 20, ds = 400, sym = 1000,
                       sp_link = FALSE, planar_coord = FALSE)
 ```
 

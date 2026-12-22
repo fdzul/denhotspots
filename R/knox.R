@@ -7,8 +7,11 @@
 #'
 #' @param x a data frame with the coordinates of the cases (`x`, `y`) and the
 #'   date of onset of symptoms (`onset`, a `Date` or a number).
-#' @param crs the projected coordinate reference system used to measure the
-#'   distances (for example `"+proj=eqc"`, in metres).
+#' @param crs the projected coordinate reference system, in metres, used to
+#'   measure the distances. Default 6372 (EPSG:6372, Mexico ITRF2008 / LCC),
+#'   whose distance error is below 1 % in all of Mexico (see Details). Use
+#'   `NULL` with `planar_coord = TRUE` when the coordinates are already planar
+#'   and no map of the links is needed.
 #' @param dt the time window: two cases are close in time when their onsets
 #'   are at most `dt` apart (days if `onset` is a `Date`).
 #' @param ds the space window: two cases are close in space when they are at
@@ -39,6 +42,7 @@
 #'   - `x`, the cases with the planar coordinates.
 #'   - `space_time_link`, an sf object (LINESTRING, EPSG:4326) with the
 #'     space-time links.
+#'   - `crs`, the projection used for the distances.
 #' @export
 #' @author Felipe Antonio Dzul Manzanilla \email{felipe.dzul.m@gmail.com}
 #' @seealso [kaposi_uganda] for the example of Tango (2010), and
@@ -54,12 +58,19 @@
 #'   Poisson mid-p-value used by Knox (1964) and Tango (2010), which is an
 #'   approximation that can be misleading when the expected number of pairs is
 #'   not small (Barton and David 1966).
+#'
+#'   The default projection, EPSG:6372, keeps the distances within 1 % of the
+#'   distances on the ground in the dengue areas of Mexico (Tapachula +0.57 %,
+#'   Oaxaca +0.07 %, Guadalajara -0.43 %, Merida -0.45 %, Monterrey -0.48 %,
+#'   Hermosillo -0.07 %, Tijuana +0.71 %), whereas Web Mercator (EPSG:3857)
+#'   lengthens them by 3.5 % to 18.6 % and `"+proj=eqc"` by up to 7 % at the
+#'   latitude of Guadalajara.
 #' @examples
 #' # Kaposi's sarcoma in Uganda (Tango 2010, Table 7.7): 5 km and same year
 #' k <- knox_test(x = kaposi_uganda, crs = NULL, ds = 5, dt = 0, sym = 999,
 #'                sp_link = FALSE, planar_coord = TRUE)
 #' k$knox
-knox_test <- function(x, crs, dt, ds, sym, sp_link, planar_coord){
+knox_test <- function(x, crs = 6372, dt, ds, sym, sp_link, planar_coord){
     # step 1. project the coordinates ####
     if(planar_coord == FALSE){
         x <- x |>
@@ -112,7 +123,8 @@ knox_test <- function(x, crs, dt, ds, sym, sp_link, planar_coord){
     list("knox" = knox,
          "st_link" = st_link,
          "x" = x,
-         "space_time_link" = space_time_link)
+         "space_time_link" = space_time_link,
+         "crs" = crs)
 }
 
 # Knox statistic, Monte Carlo and Poisson p-values, and the pairs of cases

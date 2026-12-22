@@ -82,7 +82,7 @@ transmission_chains_map <-function(geocoded_dataset,
 
     # Step 3. apply the knox test
     knox_res <- knox_test(x = x,
-                                  crs = "+proj=eqc",
+                                  crs = 6372,
                                   ds = 400, # distance in meters
                                   dt = 20,  # days 0 to 20 day
                                   sym = 1000,
@@ -101,7 +101,7 @@ transmission_chains_map <-function(geocoded_dataset,
                                                                                      ifelse(week > 45 & week <= 53, "46-53",
                                                                                             NA))))))))) |>
         sf::st_as_sf(coords = c("x", "y"),
-                     crs = "+proj=eqc") |>
+                     crs = 6372) |>
         sf::st_transform(crs = 4326)
 
     # Step 5. load the Space-Time link ####

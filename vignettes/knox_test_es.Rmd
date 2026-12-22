@@ -47,12 +47,12 @@ nrow(x)
 
 Las ventanas son 400 m (el rango de vuelo de *Ae. aegypti* más el movimiento
 de las personas alrededor de la casa) y 20 días (el tiempo entre dos casos de
-la misma cadena); las coordenadas se proyectan (`crs = "+proj=eqc"`, metros) y
+la misma cadena); las coordenadas se proyectan (`crs = 6372`, EPSG:6372 México ITRF2008 / LCC, en metros, con un error de distancia menor de 1 % en México) y
 la prueba usa 1,000 permutaciones.
 
 
 ``` r
-res <- knox_test(x = x, crs = "+proj=eqc", dt = 20, ds = 400, sym = 1000,
+res <- knox_test(x = x, crs = 6372, dt = 20, ds = 400, sym = 1000,
                  sp_link = FALSE, planar_coord = FALSE)
 ```
 
@@ -62,28 +62,28 @@ res <- knox_test(x = x, crs = "+proj=eqc", dt = 20, ds = 400, sym = 1000,
 ``` r
 res$knox
 #> $knox
-#> [1] 3875
+#> [1] 4111
 #> 
 #> $p_value
 #> [1] 0.000999001
 #> 
 #> $RR
-#> [1] 1.148744
+#> [1] 1.134182
 #> 
 #> $expected
-#> [1] 3372.004
+#> [1] 3623.684
 #> 
 #> $RR_expected
-#> [1] 1.149168
+#> [1] 1.134481
 #> 
 #> $p_poisson
-#> [1] 1.318799e-17
+#> [1] 1.133159e-15
 #> 
 #> $pairs
 #> [1] 1410360
 #> 
 #> $pairs_space
-#> [1] 14510
+#> [1] 15593
 #> 
 #> $pairs_time
 #> [1] 327756
@@ -114,7 +114,7 @@ son casos sin vínculo.
 
 
 ``` r
-cases <- sf::st_as_sf(res$x, coords = c("x", "y"), crs = "+proj=eqc")
+cases <- sf::st_as_sf(res$x, coords = c("x", "y"), crs = 6372)
 cases <- sf::st_transform(cases, 4326)
 cases$week <- cut(lubridate::epiweek(cases$onset), c(0, 25, 30, 35, 40, 45, 53),
                   labels = c("1-25", "26-30", "31-35", "36-40", "41-45", "46-53"))
@@ -148,7 +148,7 @@ res <- readRDS("knox-2024.rds")
 ```{r chains-map, eval = file.exists("knox-2024.rds") && requireNamespace("leaflet", quietly = TRUE)}
 library(leaflet)
 
-cases <- sf::st_as_sf(res$x, coords = c("x", "y"), crs = "+proj=eqc")
+cases <- sf::st_as_sf(res$x, coords = c("x", "y"), crs = 6372)
 cases <- sf::st_transform(cases, 4326)
 cases$week <- cut(lubridate::epiweek(cases$onset), c(0, 25, 30, 35, 40, 45, 53),
                   labels = c("1-25", "26-30", "31-35", "36-40", "41-45", "46-53"))
@@ -189,7 +189,7 @@ transmission_chains_map(geocoded_dataset = sim_dengue,
 by_year <- lapply(2019:2024, function(y) {
     d <- subset(sim_dengue, ANO == y)
     d <- data.frame(x = d$long, y = d$lat, onset = d$FEC_INI_SIGNOS_SINT)
-    k <- knox_test(x = d, crs = "+proj=eqc", dt = 20, ds = 400, sym = 999,
+    k <- knox_test(x = d, crs = 6372, dt = 20, ds = 400, sym = 999,
                    sp_link = FALSE, planar_coord = FALSE)$knox
     data.frame(year = y, cases = nrow(d), links = k$knox,
                expected = round(k$expected, 1), RR = round(k$RR, 2),
@@ -201,12 +201,12 @@ do.call(rbind, by_year)
 
 ```
 #>   year cases links expected   RR p_value p_poisson
-#> 1 2019  1413  2370   2035.3 1.17   0.001  2.37e-13
-#> 2 2020   414   318    227.3 1.40   0.001  6.69e-09
-#> 3 2021   259   257    150.1 1.72   0.001  1.17e-15
-#> 4 2022   597   624    469.7 1.33   0.001  5.97e-12
-#> 5 2023  1139  1665   1310.4 1.27   0.001  2.74e-21
-#> 6 2024  1680  3875   3372.0 1.15   0.001  1.32e-17
+#> 1 2019  1413  2512   2181.6 1.15   0.001  2.43e-12
+#> 2 2020   414   328    240.1 1.37   0.001  3.77e-08
+#> 3 2021   259   276    161.2 1.71   0.001  1.10e-16
+#> 4 2022   597   655    497.4 1.31   0.001  7.88e-12
+#> 5 2023  1139  1747   1396.7 1.25   0.001  9.24e-20
+#> 6 2024  1680  4111   3623.7 1.13   0.001  1.13e-15
 ```
 
 En las seis temporadas simuladas hay interacción espacio-temporal

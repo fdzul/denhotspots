@@ -36,6 +36,7 @@ del dengue y otras enfermedades transmitidas por *Aedes* en México.
 
 | Base de datos | Descripción | Fuente |
 |:---|:---|:---|
+| [`kaposi_uganda`](https://fdzul.github.io/denhotspots/reference/kaposi_uganda.html) | Kaposi’s sarcoma in the West Nile district of Uganda | Tango T (2010). *Statistical Methods for Disease Clustering*. Springer, Table 7.1 (data from McHardy et al. 1984). |
 | [`power_laws`](https://fdzul.github.io/denhotspots/reference/power_laws.html) | Theoretical power-law distributions | [link](https://www.tandfonline.com/doi/abs/10.1080/00207390802213609) |
 | [`sim_dengue`](https://fdzul.github.io/denhotspots/reference/sim_dengue.html) | Simulated geocoded dengue cases of the metropolitan area of Guadalajara | Simulated with `data-raw/sim_dengue.R`; population of Kontur (popmex::hdx_pop2023) and localities of INEGI 2019 (rgeomex). |
 
@@ -74,38 +75,35 @@ Consulta la descripción completa de cada base con `?nombre`.
 Instala la versión publicada desde el [R-universe del
 dengueverse](https://fdzul.r-universe.dev):
 
-``` r
-install.packages("denhotspots",
-                 repos = c("https://fdzul.r-universe.dev",
-                           "https://cloud.r-project.org"))
-```
+\
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"denhotspots"``,`\
+`                 repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://fdzul.r-universe.dev"``,`\
+`                           ``"https://cloud.r-project.org"``)``)`
 
 O la versión en desarrollo desde
 [GitHub](https://github.com/fdzul/denhotspots):
 
-``` r
-# install.packages("pak")
-pak::pak("fdzul/denhotspots")
-```
+\
+`# install.packages("pak")`\
+`pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"fdzul/denhotspots"``)`
 
 ## Ejemplo
 
-``` r
-library(denhotspots)
-
-# 1. casos por AGEB y año (cases: casos geocodificados con year, long, lat)
-ageb <- rgeomex::extract_ageb(locality = "Guadalajara", cve_edo = "14")$ageb
-x <- point_to_polygons(x = cases, y = ageb, ids = "CVEGEO", time = year,
-                       coords = c("long", "lat"), crs = 4326, dis = "DENV")
-
-# 2. hotspots de transmisión con Getis-Ord Gi*
-hotspots <- gihi(x = x, gi_hi = "gi", id = "CVEGEO", dis = "DENV",
-                 time = "year", alpha = 0.95)
-
-# 3. interacción espacio-temporal con la prueba de Knox (20 días, 400 m)
-knox_res <- knox_test(x = cases_knox, crs = 4326, dt = 20, ds = 400, sym = 1000,
-                      sp_link = FALSE, planar_coord = FALSE)
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`denhotspots`](https://github.com/fdzul/denhotspots)`)`\
+\
+`# 1. casos por AGEB y año (cases: casos geocodificados con year, long, lat)`\
+`ageb`` ``<-`` ``rgeomex``::`[`extract_ageb`](https://fdzul.github.io/rgeomex/reference/extract_ageb.html)`(``locality ``=`` ``"Guadalajara"``, cve_edo ``=`` ``"14"``)``$``ageb`\
+`x`` ``<-`` `[`point_to_polygons`](https://fdzul.github.io/denhotspots/reference/point_to_polygons.md)`(``x ``=`` ``cases``, y ``=`` ``ageb``, ids ``=`` ``"CVEGEO"``, time ``=`` ``year``,`\
+`                       coords ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"long"``, ``"lat"``)``, crs ``=`` ``4326``, dis ``=`` ``"DENV"``)`\
+\
+`# 2. hotspots de transmisión con Getis-Ord Gi*`\
+`hotspots`` ``<-`` `[`gihi`](https://fdzul.github.io/denhotspots/reference/gihi.md)`(``x ``=`` ``x``, gi_hi ``=`` ``"gi"``, id ``=`` ``"CVEGEO"``, dis ``=`` ``"DENV"``,`\
+`                 time ``=`` ``"year"``, alpha ``=`` ``0.95``)`\
+\
+`# 3. interacción espacio-temporal con la prueba de Knox (20 días, 400 m)`\
+`knox_res`` ``<-`` `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``cases_knox``, crs ``=`` ``6372``, dt ``=`` ``20``, ds ``=`` ``400``, sym ``=`` ``1000``,`\
+`                      sp_link ``=`` ``FALSE``, planar_coord ``=`` ``FALSE``)`
 
 Hay ejemplos más completos en los
 [artículos](https://fdzul.github.io/denhotspots/articles/) del sitio

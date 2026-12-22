@@ -1,5 +1,10 @@
 # denhotspots (development version)
 
+* `knox_test()` measures the distances in EPSG:6372 (Mexico ITRF2008 / LCC) by
+  default (`crs = 6372`), with an error below 1 % in Mexico; the articles,
+  `transmission_chains_map()` and `space_time_link_map()` use it instead of
+  `"+proj=eqc"`, which lengthens the distances up to 7 % at the latitude of
+  Guadalajara. `knox_test()` also returns the `crs` it used.
 * `knox_test()` now computes the Knox test itself (with a spatial index, much
   faster) and no longer depends on the knox package. The Monte Carlo
   `p_value` is now `(m + 1) / (sym + 1)` (before it could be 0), and the

@@ -61,7 +61,10 @@
 <table class="table"><colgroup><col width="33%"><col width="33%"><col width="33%"></colgroup><thead><tr><th align="left">Base de datos</th>
 <th align="left">Descripción</th>
 <th align="left">Fuente</th>
-</tr></thead><tbody><tr><td align="left"><a href="https://fdzul.github.io/denhotspots/reference/power_laws.html"><code>power_laws</code></a></td>
+</tr></thead><tbody><tr><td align="left"><a href="https://fdzul.github.io/denhotspots/reference/kaposi_uganda.html"><code>kaposi_uganda</code></a></td>
+<td align="left">Kaposi’s sarcoma in the West Nile district of Uganda</td>
+<td align="left">Tango T (2010). <em>Statistical Methods for Disease Clustering</em>. Springer, Table 7.1 (data from McHardy et al. 1984).</td>
+</tr><tr><td align="left"><a href="https://fdzul.github.io/denhotspots/reference/power_laws.html"><code>power_laws</code></a></td>
 <td align="left">Theoretical power-law distributions</td>
 <td align="left"><a href="https://www.tandfonline.com/doi/abs/10.1080/00207390802213609" class="external-link">link</a></td>
 </tr><tr><td align="left"><a href="https://fdzul.github.io/denhotspots/reference/sim_dengue.html"><code>sim_dengue</code></a></td>
@@ -147,7 +150,7 @@
 <span>                 time <span class="op">=</span> <span class="st">"year"</span>, alpha <span class="op">=</span> <span class="fl">0.95</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># 3. interacción espacio-temporal con la prueba de Knox (20 días, 400 m)</span></span>
-<span><span class="va">knox_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/knox_test.html">knox_test</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">cases_knox</span>, crs <span class="op">=</span> <span class="fl">4326</span>, dt <span class="op">=</span> <span class="fl">20</span>, ds <span class="op">=</span> <span class="fl">400</span>, sym <span class="op">=</span> <span class="fl">1000</span>,</span>
+<span><span class="va">knox_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/knox_test.html">knox_test</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">cases_knox</span>, crs <span class="op">=</span> <span class="fl">6372</span>, dt <span class="op">=</span> <span class="fl">20</span>, ds <span class="op">=</span> <span class="fl">400</span>, sym <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>                      sp_link <span class="op">=</span> <span class="cn">FALSE</span>, planar_coord <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <p>Hay ejemplos más completos en los <a href="https://fdzul.github.io/denhotspots/articles/">artículos</a> del sitio web.</p>
 </div>
@@ -156,7 +159,7 @@
 <p>Si usas denhotspots en una publicación, por favor cítalo:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>Dzul Manzanilla F, Correa<span class="sc">-</span>Morales F, Morales García E, Cruz López C,</span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>Gómez<span class="sc">-</span>Dantés <span class="fu">H</span> (<span class="dv">2026</span>). _denhotspots<span class="sc">:</span> Local Spatial Statistics and</span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>Space<span class="sc">-</span>Time Analysis of Dengue Hotspots_. R package version <span class="dv">0</span>.<span class="fl">2.0</span>,</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>Space<span class="sc">-</span>Time Analysis of Dengue Hotspots_. R package version <span class="fl">0.2</span>.0,</span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>github.com<span class="sc">/</span>fdzul<span class="sc">/</span>denhotspots<span class="sc">&gt;</span>.</span></code></pre></div>
 </div>
 <div class="section level2">

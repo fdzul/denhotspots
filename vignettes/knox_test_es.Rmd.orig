@@ -48,11 +48,11 @@ nrow(x)
 
 Las ventanas son 400 m (el rango de vuelo de *Ae. aegypti* más el movimiento
 de las personas alrededor de la casa) y 20 días (el tiempo entre dos casos de
-la misma cadena); las coordenadas se proyectan (`crs = "+proj=eqc"`, metros) y
+la misma cadena); las coordenadas se proyectan (`crs = 6372`, EPSG:6372 México ITRF2008 / LCC, en metros, con un error de distancia menor de 1 % en México) y
 la prueba usa 1,000 permutaciones.
 
 ```{r knox, eval = FALSE}
-res <- knox_test(x = x, crs = "+proj=eqc", dt = 20, ds = 400, sym = 1000,
+res <- knox_test(x = x, crs = 6372, dt = 20, ds = 400, sym = 1000,
                  sp_link = FALSE, planar_coord = FALSE)
 ```
 
@@ -62,7 +62,7 @@ res <- knox_test(x = x, crs = "+proj=eqc", dt = 20, ds = 400, sym = 1000,
 if (file.exists("knox-2024.rds")) {
     res <- readRDS("knox-2024.rds")
 } else {
-    res <- knox_test(x = x, crs = "+proj=eqc", dt = 20, ds = 400, sym = 1000,
+    res <- knox_test(x = x, crs = 6372, dt = 20, ds = 400, sym = 1000,
                      sp_link = FALSE, planar_coord = FALSE)
     saveRDS(res, "knox-2024.rds")
 }
@@ -96,7 +96,7 @@ los casos vinculados coloreados por semana epidemiológica; los puntos grises
 son casos sin vínculo.
 
 ```{r chains, fig.cap = "Vínculos espacio-temporales (400 m, 20 días) de los casos de 2024."}
-cases <- sf::st_as_sf(res$x, coords = c("x", "y"), crs = "+proj=eqc")
+cases <- sf::st_as_sf(res$x, coords = c("x", "y"), crs = 6372)
 cases <- sf::st_transform(cases, 4326)
 cases$week <- cut(lubridate::epiweek(cases$onset), c(0, 25, 30, 35, 40, 45, 53),
                   labels = c("1-25", "26-30", "31-35", "36-40", "41-45", "46-53"))
@@ -125,7 +125,7 @@ res <- readRDS("knox-2024.rds")
 `r ''````{r chains-map, eval = file.exists("knox-2024.rds") && requireNamespace("leaflet", quietly = TRUE)}
 library(leaflet)
 
-cases <- sf::st_as_sf(res$x, coords = c("x", "y"), crs = "+proj=eqc")
+cases <- sf::st_as_sf(res$x, coords = c("x", "y"), crs = 6372)
 cases <- sf::st_transform(cases, 4326)
 cases$week <- cut(lubridate::epiweek(cases$onset), c(0, 25, 30, 35, 40, 45, 53),
                   labels = c("1-25", "26-30", "31-35", "36-40", "41-45", "46-53"))
@@ -164,7 +164,7 @@ transmission_chains_map(geocoded_dataset = sim_dengue,
 by_year <- lapply(2019:2024, function(y) {
     d <- subset(sim_dengue, ANO == y)
     d <- data.frame(x = d$long, y = d$lat, onset = d$FEC_INI_SIGNOS_SINT)
-    k <- knox_test(x = d, crs = "+proj=eqc", dt = 20, ds = 400, sym = 999,
+    k <- knox_test(x = d, crs = 6372, dt = 20, ds = 400, sym = 999,
                    sp_link = FALSE, planar_coord = FALSE)$knox
     data.frame(year = y, cases = nrow(d), links = k$knox,
                expected = round(k$expected, 1), RR = round(k$RR, 2),
@@ -180,7 +180,7 @@ if (file.exists("knox-seasons.rds")) {
     by_year <- lapply(2019:2024, function(y) {
         d <- subset(sim_dengue, ANO == y)
         d <- data.frame(x = d$long, y = d$lat, onset = d$FEC_INI_SIGNOS_SINT)
-        k <- knox_test(x = d, crs = "+proj=eqc", dt = 20, ds = 400, sym = 999,
+        k <- knox_test(x = d, crs = 6372, dt = 20, ds = 400, sym = 999,
                        sp_link = FALSE, planar_coord = FALSE)$knox
         data.frame(year = y, cases = nrow(d), links = k$knox,
                    expected = round(k$expected, 1), RR = round(k$RR, 2),

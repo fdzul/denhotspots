@@ -27,10 +27,10 @@ Gómez-Dantés H (2026). *denhotspots: Local Spatial Statistics and
 Space-Time Analysis of Dengue Hotspots*. R package version 0.2.0,
 <https://github.com/fdzul/denhotspots>.
 
-    @Manual{,
-      title = {denhotspots: Local Spatial Statistics and Space-Time Analysis of Dengue Hotspots},
-      author = {Felipe Antonio {Dzul Manzanilla} and Fabián Correa-Morales and Emmanuel {Morales García} and Cecilia {Cruz López} and Héctor Gómez-Dantés},
-      year = {2026},
-      note = {R package version 0.2.0},
-      url = {https://github.com/fdzul/denhotspots},
-    }
+@Manual{,\
+  title = {denhotspots: Local Spatial Statistics and Space-Time Analysis of Dengue Hotspots},\
+  author = {Felipe Antonio {Dzul Manzanilla} and Fabián Correa-Morales and Emmanuel {Morales García} and Cecilia {Cruz López} and Héctor Gómez-Dantés},\
+  year = {2026},\
+  note = {R package version 0.2.0},\
+  url = {https://github.com/fdzul/denhotspots},\
+}

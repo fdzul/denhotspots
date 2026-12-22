@@ -47,6 +47,8 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="denhotspots-development-version">denhotspots (development version)<a class="anchor" aria-label="anchor" href="#denhotspots-development-version"></a></h2>
 <ul><li>
+<code><a href="../reference/knox_test.html">knox_test()</a></code> measures the distances in EPSG:6372 (Mexico ITRF2008 / LCC) by default (<code>crs = 6372</code>), with an error below 1 % in Mexico; the articles, <code><a href="../reference/transmission_chains_map.html">transmission_chains_map()</a></code> and <code><a href="../reference/space_time_link_map.html">space_time_link_map()</a></code> use it instead of <code>"+proj=eqc"</code>, which lengthens the distances up to 7 % at the latitude of Guadalajara. <code><a href="../reference/knox_test.html">knox_test()</a></code> also returns the <code>crs</code> it used.</li>
+<li>
 <code><a href="../reference/knox_test.html">knox_test()</a></code> now computes the Knox test itself (with a spatial index, much faster) and no longer depends on the knox package. The Monte Carlo <code>p_value</code> is now <code>(m + 1) / (sym + 1)</code> (before it could be 0), and the result also gives the expected number of pairs (<code>expected</code>, <code>RR_expected</code>), the Poisson mid-p-value of Tango (2010) (<code>p_poisson</code>) and the number of pairs (<code>pairs</code>, <code>pairs_space</code>, <code>pairs_time</code>).</li>
 <li>New <code>kaposi_uganda</code>: the example of Tango (2010, Table 7.1). <code><a href="../reference/knox_test.html">knox_test()</a></code> reproduces his Table 7.7 (unit tests and a new article in English and Spanish).</li>
 <li>

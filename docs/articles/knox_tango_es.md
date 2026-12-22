@@ -10,35 +10,32 @@ años) y da, para cada par de límites, el número de pares cercanos en
 espacio y tiempo, su valor esperado y el p de Poisson *mid-p* (su Tabla
 7.7).
 
-``` r
-library(denhotspots)
-library(ggplot2)
-```
+\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`denhotspots`](https://github.com/fdzul/denhotspots)`)`\
+[`library`](https://rdrr.io/r/base/library.html)`(`[`ggplot2`](https://ggplot2.tidyverse.org)`)`
 
 ## 1. Los datos
 
 `kaposi_uganda` tiene las coordenadas de las viviendas (km) y el año de
 inicio (Tango 2010, Tabla 7.1):
 
-``` r
-head(kaposi_uganda)
-#>   case     x     y onset
-#> 1    1 266.8 334.3  1958
-#> 2    2 304.4 379.3  1959
-#> 3    3 265.5 315.0  1960
-#> 4    4 265.0 314.0  1960
-#> 5    5 264.2 323.0  1962
-#> 6    6 288.7 265.2  1962
-```
+\
+[`head`](https://rdrr.io/r/utils/head.html)`(``kaposi_uganda``)`\
+`#>   case     x     y onset`\
+`#> 1    1 266.8 334.3  1958`\
+`#> 2    2 304.4 379.3  1959`\
+`#> 3    3 265.5 315.0  1960`\
+`#> 4    4 265.0 314.0  1960`\
+`#> 5    5 264.2 323.0  1962`\
+`#> 6    6 288.7 265.2  1962`
 
-``` r
-ggplot(kaposi_uganda, aes(x, y, colour = onset)) +
-    geom_point(size = 3) +
-    scale_colour_viridis_c(name = "Inicio") +
-    coord_equal() +
-    labs(x = "Este (km)", y = "Norte (km)") +
-    theme_minimal()
-```
+\
+[`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html)`(``kaposi_uganda``, `[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``x``, ``y``, colour ``=`` ``onset``)``)`` ``+`\
+`    `[`geom_point`](https://ggplot2.tidyverse.org/reference/geom_point.html)`(``size ``=`` ``3``)`` ``+`\
+`    `[`scale_colour_viridis_c`](https://ggplot2.tidyverse.org/reference/scale_viridis.html)`(``name ``=`` ``"Inicio"``)`` ``+`\
+`    `[`coord_equal`](https://ggplot2.tidyverse.org/reference/coord_fixed.html)`(``)`` ``+`\
+`    `[`labs`](https://ggplot2.tidyverse.org/reference/labs.html)`(``x ``=`` ``"Este (km)"``, y ``=`` ``"Norte (km)"``)`` ``+`\
+`    `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`
 
 ![Viviendas de los 22 pacientes, coloreadas por año de
 inicio.](tango-es-map-1.png)
@@ -51,37 +48,36 @@ Las coordenadas ya son planas (km), así que `planar_coord = TRUE` y `ds`
 va en km; el inicio es el año, así que `dt = 0` significa “el mismo
 año”. Con `crs = NULL` la función no construye el mapa de los vínculos.
 
-``` r
-k <- knox_test(x = kaposi_uganda, crs = NULL, ds = 2, dt = 0, sym = 9999,
-               sp_link = FALSE, planar_coord = TRUE)
-k$knox
-#> $knox
-#> [1] 2
-#> 
-#> $p_value
-#> [1] 0.0281
-#> 
-#> $RR
-#> [1] 6.218284
-#> 
-#> $expected
-#> [1] 0.3246753
-#> 
-#> $RR_expected
-#> [1] 6.16
-#> 
-#> $p_poisson
-#> [1] 0.02352772
-#> 
-#> $pairs
-#> [1] 231
-#> 
-#> $pairs_space
-#> [1] 5
-#> 
-#> $pairs_time
-#> [1] 15
-```
+\
+`k`` ``<-`` `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``kaposi_uganda``, crs ``=`` ``NULL``, ds ``=`` ``2``, dt ``=`` ``0``, sym ``=`` ``9999``,`\
+`               sp_link ``=`` ``FALSE``, planar_coord ``=`` ``TRUE``)`\
+`k``$``knox`\
+`#> $knox`\
+`#> [1] 2`\
+`#> `\
+`#> $p_value`\
+`#> [1] 0.0281`\
+`#> `\
+`#> $RR`\
+`#> [1] 6.218284`\
+`#> `\
+`#> $expected`\
+`#> [1] 0.3246753`\
+`#> `\
+`#> $RR_expected`\
+`#> [1] 6.16`\
+`#> `\
+`#> $p_poisson`\
+`#> [1] 0.02352772`\
+`#> `\
+`#> $pairs`\
+`#> [1] 231`\
+`#> `\
+`#> $pairs_space`\
+`#> [1] 5`\
+`#> `\
+`#> $pairs_time`\
+`#> [1] 15`
 
 De los 231 pares de pacientes, 5 viven a 2 km o menos uno del otro y 15
 iniciaron el mismo año; 2 pares son cercanos en ambos. Si espacio y
@@ -93,24 +89,23 @@ Monte Carlo (9,999 permutaciones de los años entre los pacientes).
 
 Las 25 pruebas:
 
-``` r
-grid <- expand.grid(ds = 1:5, dt = 0:4)
-tests <- lapply(seq_len(nrow(grid)), function(i) {
-    knox_test(x = kaposi_uganda, crs = NULL, ds = grid$ds[i], dt = grid$dt[i],
-              sym = 9999, sp_link = FALSE, planar_coord = TRUE)$knox
-})
-grid$pairs <- sapply(tests, `[[`, "knox")
-grid$expected <- sapply(tests, `[[`, "expected")
-grid$p_poisson <- sapply(tests, `[[`, "p_poisson")
-grid$p_value <- sapply(tests, `[[`, "p_value")
-
-as_table <- function(v, digits) {
-    m <- matrix(round(grid[[v]], digits), nrow = 5,
-                dimnames = list(paste0("<= ", 1:5, " km"),
-                                c("0", paste0("<= ", 1:4))))
-    knitr::kable(m)
-}
-```
+\
+`grid`` ``<-`` `[`expand.grid`](https://rdrr.io/r/base/expand.grid.html)`(``ds ``=`` ``1``:``5``, dt ``=`` ``0``:``4``)`\
+`tests`` ``<-`` `[`lapply`](https://rdrr.io/r/base/lapply.html)`(`[`seq_len`](https://rdrr.io/r/base/seq.html)`(`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``grid``)``)``, ``function``(``i``)`` ``{`\
+`    `[`knox_test`](https://fdzul.github.io/denhotspots/reference/knox_test.md)`(``x ``=`` ``kaposi_uganda``, crs ``=`` ``NULL``, ds ``=`` ``grid``$``ds``[``i``]``, dt ``=`` ``grid``$``dt``[``i``]``,`\
+`              sym ``=`` ``9999``, sp_link ``=`` ``FALSE``, planar_coord ``=`` ``TRUE``)``$``knox`\
+`}``)`\
+`grid``$``pairs`` ``<-`` `[`sapply`](https://rdrr.io/r/base/lapply.html)`(``tests``, ``` `[[` ```, ``"knox"``)`\
+`grid``$``expected`` ``<-`` `[`sapply`](https://rdrr.io/r/base/lapply.html)`(``tests``, ``` `[[` ```, ``"expected"``)`\
+`grid``$``p_poisson`` ``<-`` `[`sapply`](https://rdrr.io/r/base/lapply.html)`(``tests``, ``` `[[` ```, ``"p_poisson"``)`\
+`grid``$``p_value`` ``<-`` `[`sapply`](https://rdrr.io/r/base/lapply.html)`(``tests``, ``` `[[` ```, ``"p_value"``)`\
+\
+`as_table`` ``<-`` ``function``(``v``, ``digits``)`` ``{`\
+`    ``m`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`round`](https://rdrr.io/r/base/Round.html)`(``grid``[[``v``]``]``, ``digits``)``, nrow ``=`` ``5``,`\
+`                dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(`[`paste0`](https://rdrr.io/r/base/paste.html)`(``"<= "``, ``1``:``5``, ``" km"``)``,`\
+`                                `[`c`](https://rdrr.io/r/base/c.html)`(``"0"``, `[`paste0`](https://rdrr.io/r/base/paste.html)`(``"<= "``, ``1``:``4``)``)``)``)`\
+`    ``knitr``::`[`kable`](https://rdrr.io/pkg/knitr/man/kable.html)`(``m``)`\
+`}`
 
 Pares cercanos en espacio y tiempo (filas: límite de espacio; columnas:
 límite de tiempo en años):
