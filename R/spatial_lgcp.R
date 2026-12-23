@@ -28,7 +28,7 @@ spatial_lgcp <- function(dataset, locality, cve_edo,
                            reason = "to use `spatial_lgcp()`.")
     approach <- match.arg(approach, c("lattice", "inlabru", "simpson"))
     if(approach == "inlabru"){
-        rlang::check_installed(c("inlabru", "plotly"),
+        rlang::check_installed("inlabru",
                                reason = "to use `approach = \"inlabru\"`.")
     }
     if(approach == "simpson"){
@@ -45,9 +45,8 @@ spatial_lgcp <- function(dataset, locality, cve_edo,
     }
     locality <- extract_locality(cve_edo = cve_edo ,
                             locality = locality)
-
-
-
+    
+ 
 
     if(nrow(locality) > 1){
         loc <- locality |>
@@ -63,7 +62,7 @@ spatial_lgcp <- function(dataset, locality, cve_edo,
                          resolution = resolution)
 
     # Step 1.3 convert the locality sf in sp ####
-    loc_sp <- sf::as_Spatial(from = loc, cast = TRUE)
+    #loc_sp <- sf::as_Spatial(from = loc, cast = TRUE)
 
 
     # Step 4. spatial point pattern dataset ####
@@ -79,7 +78,7 @@ spatial_lgcp <- function(dataset, locality, cve_edo,
     # Step 4. make the mesh ####
     mesh <- deneggs::mesh(x = y |> sf::st_drop_geometry(),
                           k = k,
-                          loc_limit = loc_sp,
+                          loc_limit = loc,
                           plot = plot,
                           long = longitude,
                           lat = latitude)
@@ -92,9 +91,9 @@ spatial_lgcp <- function(dataset, locality, cve_edo,
                          color= "white",
                          stroke = 1,
                          lwd = 3) +
-        inlabru::gg(loc_sp) +
-        #ggplot2::coord_fixed() +
+        inlabru::gg(loc) +
         ggplot2::theme_void()
+    
 
     if(approach == "lattice"){
         # Steps 3-8. count the cases by cell and keep the cells of the locality ####
@@ -136,19 +135,19 @@ spatial_lgcp <- function(dataset, locality, cve_edo,
         ###
         y <- grid
         map <- ggplot2::ggplot() +
-                                    ggplot2::geom_sf(data = y,
-                                                     ggplot2::aes(fill = intensity),
-                                                     colour = "white",
-                                                     lwd = 0.01) +
-                                    ggplot2::geom_tile() +
-                                    ggplot2::geom_sf(data = loc,
-                                                     fill = NA,
-                                                     col = "black",
-                                                     lwd = .3) +
-                                    ggplot2::scale_fill_distiller("Casos",
-                                                                  palette = name,
-                                                                  direction = 1) +
-                                    cowplot::theme_map()
+            ggplot2::geom_sf(data = y,
+                             ggplot2::aes(fill = intensity),
+                             colour = "white",
+                             lwd = 0.01) +
+            ggplot2::geom_tile() +
+            ggplot2::geom_sf(data = loc,
+                             fill = NA,
+                             col = "black",
+                             lwd = .3) +
+            ggplot2::scale_fill_distiller("Casos",
+                                          palette = name,
+                                          direction = 1) +
+            cowplot::theme_map()
 
         ## Step 9. return the map and the prediction values ####
         multi_return <- function() {
@@ -167,41 +166,48 @@ spatial_lgcp <- function(dataset, locality, cve_edo,
         matern <- INLA::inla.spde2.pcmatern(mesh,
                                             prior.sigma = c(0.1, 0.01),
                                             prior.range = c(0.01, 0.01))
-        # Step 5. define the formula ####
-        cmp <- coordinates ~ mySmooth(main = coordinates,
-                                      model = matern) + Intercept
+        # Step 5. define the formula (sf input; inlabru >= 2.12 no longer takes sp) ####
+        if (is.na(fmesher::fm_crs(mesh))) {
+            fmesher::fm_crs(mesh) <- sf::st_crs(y)
+        }
+        cmp <- geometry ~ mySmooth(geometry,
+                                   model = matern) + Intercept(1)
 
-        # Step 5. fit the model ####
+        # Step 6. fit the model ####
         mod <- inlabru::lgcp(components = cmp,
-                             data = x,
-                             samplers = loc_sp,
-                             domain = list(coordinates = mesh),
+                             data = y,
+                             samplers = loc,
+                             domain = list(geometry = mesh),
                              options = list(control.inla = list(strategy = aproximation,
                                                                 int.strategy = integration),
                                             control.compute = list(dic = TRUE,
                                                                    waic = TRUE)))
-        # Step 6. Predict the spatial intensity surface ####
-        # inlabru::pixels() was removed from inlabru; fmesher::fm_pixels()
-        # replaces it (format = "sp" keeps the SpatialPixelsDataFrame used below)
-        lambda <- predict(mod, fmesher::fm_pixels(mesh,
-                                                  mask = loc_sp,
-                                                  format = "sp"), ~ exp(mySmooth + Intercept))
-
-        # step 7.
-        lambda_sf <- lambda@data |>
-            dplyr::mutate(x = lambda@coords[,1],
-                          y = lambda@coords[,2])|>
-            sf::st_as_sf(coords = c("x", "y"),
-                         crs= 4326)
+        # Step 7. predict the spatial intensity surface ####
+        # fmesher::fm_pixels() replaces inlabru::pixels(), removed from inlabru
+        pxl <- fmesher::fm_pixels(mesh,
+                                  mask = loc,
+                                  format = "sf")
+        lambda_sf <- predict(mod, pxl, ~ exp(mySmooth + Intercept))
         lambda_sf <- lambda_sf[locality, ]
+        lambda <- sf::as_Spatial(lambda_sf)
 
-        # Step 8.
-        map <- plotly::ggplotly(ggplot2::ggplot() +
-                                    inlabru::gg(lambda) +
-                                    ggplot2::scale_fill_distiller("Casos",
-                                                                  palette = name,
-                                                                  direction = 1) +
-                                    cowplot::theme_map())
+        # Step 8. map of the predicted intensity ####
+        lambda_xy <- lambda_sf |>
+            dplyr::mutate(x = sf::st_coordinates(lambda_sf)[, 1],
+                          y = sf::st_coordinates(lambda_sf)[, 2]) |>
+            sf::st_drop_geometry()
+        map <- ggplot2::ggplot() +
+            ggplot2::geom_tile(data = lambda_xy,
+                               ggplot2::aes(x = x,
+                                            y = y,
+                                            fill = mean)) +
+            ggplot2::geom_sf(data = loc,
+                             fill = NA,
+                             colour = "grey30") +
+            ggplot2::scale_fill_distiller("Casos",
+                                          palette = name,
+                                          direction = 1) +
+            cowplot::theme_map()
 
         # Step 9. return the map and the prediction values ####
         multi_return <- function() {
@@ -211,7 +217,7 @@ spatial_lgcp <- function(dataset, locality, cve_edo,
                             "lambda_sp" = lambda,
                             "lambda_sf" = lambda_sf,
                             "locality" = locality,
-                            "loc_sp" = loc_sp,
+                            "loc_sp" = loc,
                             "mod" = mod,
                             "mesh" = mesh,
                             "map" = map,
@@ -366,7 +372,7 @@ spatial_lgcp <- function(dataset, locality, cve_edo,
                             "map" = map,
                             "spp" = x,
                             "locality" = locality,
-                            "loc_sp" = loc_sp,
+                            "loc_sp" = loc,
                             "loc_raster" = r_loc,
                             "mod" = mod,
                             "mesh" = mesh)
