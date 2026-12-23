@@ -181,8 +181,11 @@ spatial_lgcp <- function(dataset, locality, cve_edo,
                                             control.compute = list(dic = TRUE,
                                                                    waic = TRUE)))
         # Step 6. Predict the spatial intensity surface ####
-        lambda <- predict(mod, inlabru::pixels(mesh,
-                                               mask = loc_sp), ~ exp(mySmooth + Intercept))
+        # inlabru::pixels() was removed from inlabru; fmesher::fm_pixels()
+        # replaces it (format = "sp" keeps the SpatialPixelsDataFrame used below)
+        lambda <- predict(mod, fmesher::fm_pixels(mesh,
+                                                  mask = loc_sp,
+                                                  format = "sp"), ~ exp(mySmooth + Intercept))
 
         # step 7.
         lambda_sf <- lambda@data |>

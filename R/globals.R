@@ -52,6 +52,7 @@ utils::globalVariables(c(
     "onset",
     "p_value",
     "perc_cumsum_n",
+    "popup",
     "power_law",
     "pred_mean",
     "week",
