@@ -61,8 +61,6 @@ spatial_lgcp <- function(dataset, locality, cve_edo,
     r_loc <- terra::rast(terra::vect(loc),
                          resolution = resolution)
 
-    # Step 1.3 convert the locality sf in sp ####
-    #loc_sp <- sf::as_Spatial(from = loc, cast = TRUE)
 
 
     # Step 4. spatial point pattern dataset ####
@@ -217,7 +215,7 @@ spatial_lgcp <- function(dataset, locality, cve_edo,
                             "lambda_sp" = lambda,
                             "lambda_sf" = lambda_sf,
                             "locality" = locality,
-                            "loc_sp" = loc,
+                            "loc" = loc,
                             "mod" = mod,
                             "mesh" = mesh,
                             "map" = map,
@@ -372,7 +370,7 @@ spatial_lgcp <- function(dataset, locality, cve_edo,
                             "map" = map,
                             "spp" = x,
                             "locality" = locality,
-                            "loc_sp" = loc,
+                            "loc" = loc,
                             "loc_raster" = r_loc,
                             "mod" = mod,
                             "mesh" = mesh)
