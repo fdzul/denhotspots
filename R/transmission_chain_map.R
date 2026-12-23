@@ -417,15 +417,16 @@ transmission_chains_map <-function(geocoded_dataset,
                 position = "top-right", collapsible = TRUE,
                 layers = c(as.list(stats::setNames(names(basemaps), names(basemaps))),
                            lay_ctrl))
-        # layers control: wider, and with a scroll bar when the list is longer
-        # than the map. Legends of the top left: 40 px from the edge (right of
-        # the buttons), also when the first one is hidden (the :is() selector
-        # outranks mapgl's own rule; a dragged legend keeps the position
-        # given by the drag)
+        # layers control: wider only when it is open (closed, only its icon),
+        # with a scroll bar when the list is longer than the map (the
+        # !important outranks mapgl's own 500 px rule). Legends of the top
+        # left: 40 px from the edge (right of the buttons), also when the
+        # first one is hidden (the :is() selector outranks mapgl's own rule;
+        # a dragged legend keeps the position given by the drag)
         m <- htmlwidgets::prependContent(m, htmltools::tags$style(htmltools::HTML(
-            ".layers-control {width: 220px !important;}
-             .layers-control .layers-list {max-height: calc(100vh - 140px);
-                                           overflow-y: auto;}
+            ".layers-control.open {width: 220px !important;}
+             .layers-control.collapsible.open .layers-list {
+                 max-height: calc(100vh - 140px) !important; overflow-y: auto;}
              .mapboxgl-legend.top-left:is(.top-left, #mapgl-no-id) {left: 40px;}")))
     }
 
