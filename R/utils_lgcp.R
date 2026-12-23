@@ -3,45 +3,53 @@
 
 #' Count cases on a regular lattice clipped to a locality
 #'
-#' Builds a raster of the given resolution over the locality, counts the
-#' points that fall in each cell and returns the cells as polygons in the
-#' order expected by the INLA `rw2d` model.
+#' Builds a raster of square cells of `resolution` metres over the locality
+#' in EPSG:6372, counts the points that fall in each cell and returns the
+#' cells as polygons (EPSG:4326) in the order expected by the INLA `rw2d`
+#' model.
 #'
 #' @param loc sf polygon of the locality (EPSG:4326).
-#' @param pts sf points of the cases.
-#' @param resolution cell size in degrees.
+#' @param pts sf points of the cases (EPSG:4326).
+#' @param resolution cell side in metres.
+#' @param crs projected CRS in metres used to build the cells (default 6372).
 #'
-#' @return a list with `grid` (sf polygons with columns id, Y, layer and
-#'   cellarea, only cells that touch the locality), `nrow`, `ncol` and the
-#'   SpatRaster `raster`.
+#' @return a list with `grid` (sf polygons in EPSG:4326 with columns cell
+#'   (terra cell number), id, Y, layer and cellarea in km2, only cells that touch the locality), `nrow`,
+#'   `ncol` and the SpatRaster `raster` (in `crs`).
 #' @keywords internal
 #' @noRd
-lgcp_lattice_grid <- function(loc, pts, resolution) {
-    r <- terra::rast(terra::vect(loc), resolution = resolution)
+lgcp_lattice_grid <- function(loc, pts, resolution, crs = 6372) {
+    # cells in metres: project the locality and the cases
+    loc_m <- sf::st_transform(loc, crs)
+    pts_m <- sf::st_transform(pts, crs)
+    r <- terra::rast(terra::vect(loc_m), resolution = resolution)
     names(r) <- "layer"
     nr <- terra::nrow(r)
     nc <- terra::ncol(r)
     r[] <- 0
 
     # count the cases by cell
-    cells <- terra::cellFromXY(r, sf::st_coordinates(pts)[, 1:2, drop = FALSE])
+    cells <- terra::cellFromXY(r, sf::st_coordinates(pts_m)[, 1:2, drop = FALSE])
     tab <- table(cells[!is.na(cells)])
     r[as.numeric(names(tab))] <- as.numeric(tab)
 
     # one polygon per cell, in cell (row-major) order
     grid <- terra::as.polygons(r, aggregate = FALSE, values = TRUE, na.rm = FALSE) |>
         sf::st_as_sf()
-    sf::st_crs(grid) <- sf::st_crs(loc)
+    sf::st_crs(grid) <- sf::st_crs(loc_m)
+    grid$cell <- seq_len(nrow(grid))   # terra cell number (row-major order)
 
     # reorder as in the original implementation (column-major index for rw2d)
     grid <- grid[as.vector(t(matrix(seq_len(nrow(grid)), nrow = nc, ncol = nr))), ]
     grid$id <- seq_len(nrow(grid))
     grid$Y <- grid$layer
-    grid$cellarea <- resolution * resolution
+    # area of the cell in km2
+    grid$cellarea <- (resolution / 1000)^2
 
-    # keep only the cells that touch the locality
-    inside <- lengths(sf::st_intersects(grid, sf::st_geometry(loc))) > 0
-    grid <- grid[inside, ]
+    # keep only the cells that touch the locality and return them in EPSG:4326
+    inside <- lengths(sf::st_intersects(grid, sf::st_geometry(loc_m))) > 0
+    grid <- grid[inside, ] |>
+        sf::st_transform(sf::st_crs(loc))
 
     list(grid = grid, nrow = nr, ncol = nc, raster = r)
 }

@@ -9,12 +9,16 @@ test_that("lgcp_lattice_grid counts every case once", {
     set.seed(1)
     loc <- make_locality()
     pts <- sf::st_as_sf(sf::st_sample(loc, 150))
-    lat <- lgcp_lattice_grid(loc, pts, resolution = 0.01)
+    lat <- lgcp_lattice_grid(loc, pts, resolution = 1000)   # cells of 1 km
 
     expect_s3_class(lat$grid, "sf")
     expect_equal(sum(lat$grid$Y), 150)
-    expect_equal(lat$grid$Y, lengths(sf::st_intersects(lat$grid, pts)))
-    expect_true(all(lat$grid$cellarea == 0.01^2))
+    # compare in metres, the CRS where the cells were built
+    expect_equal(lat$grid$Y, lengths(sf::st_intersects(sf::st_transform(lat$grid, 6372),
+                                                       sf::st_transform(pts, 6372))))
+    expect_true(all(lat$grid$cellarea == 1))   # km2
+    expect_equal(sf::st_crs(lat$grid)$epsg, 4326L)
+    expect_true(all(lat$grid$cell %in% seq_len(terra::ncell(lat$raster))))
 })
 
 test_that("lgcp_lattice_grid uses the column-major index of rw2d", {
@@ -22,9 +26,10 @@ test_that("lgcp_lattice_grid uses the column-major index of rw2d", {
     set.seed(2)
     loc <- make_locality()
     pts <- sf::st_as_sf(sf::st_sample(loc, 50))
-    lat <- lgcp_lattice_grid(loc, pts, resolution = 0.02)
+    lat <- lgcp_lattice_grid(loc, pts, resolution = 2000)   # cells of 2 km
 
-    xy <- sf::st_coordinates(sf::st_centroid(sf::st_geometry(lat$grid)))
+    # the raster is in metres (EPSG:6372): take the centroids in the same CRS
+    xy <- sf::st_coordinates(sf::st_centroid(sf::st_geometry(sf::st_transform(lat$grid, 6372))))
     rc <- terra::rowColFromCell(lat$raster, terra::cellFromXY(lat$raster, xy))
     expect_equal(lat$grid$id, (rc[, 2] - 1) * lat$nrow + rc[, 1])
 })

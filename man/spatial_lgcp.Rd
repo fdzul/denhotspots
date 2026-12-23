@@ -10,8 +10,11 @@ spatial_lgcp(
   cve_edo,
   longitude,
   latitude,
-  k,
-  plot,
+  onset = "onset",
+  k = NULL,
+  boundary_smooth = 100,
+  outer_m = 3000,
+  plot = FALSE,
   resolution,
   aproximation,
   integration,
@@ -21,7 +24,7 @@ spatial_lgcp(
 )
 }
 \arguments{
-\item{dataset}{is the dengue geocoded dataset.}
+\item{dataset}{is the dengue geocoded dataset. It must contain the two coordinate columns named in `longitude` and `latitude` (decimal degrees, EPSG:4326) and the column of the date of onset of symptoms named in `onset` (class Date).}
 
 \item{locality}{is the locality target.}
 
@@ -31,11 +34,17 @@ spatial_lgcp(
 
 \item{latitude}{is the name of the column of the latitude in the geocoded dataset.}
 
-\item{k}{is the parameter for define the triagulization of delauney in the inner and the outer area in the argument max.edge in the INLA:inla.mesh.2d.}
+\item{onset}{is the name of the column of the date of onset of symptoms (class Date) in the geocoded dataset, default `"onset"`. It gives the column `year` of the outputs.}
 
-\item{plot}{is a logical value for the plot the mesh.}
+\item{k}{controls the size of the triangles of the mesh with one number, as in `deneggs::mesh()`, but in metres: `max.edge = c(0.3, 2) * 111320 / k` and `cutoff = 0.1 * 111320 / k` (the degrees of `deneggs::mesh()` converted to metres, 1 degree = 111,320 m). The first value of `max.edge` is the largest side of the triangles inside the locality and the second in the outer extension. The larger `k`, the smaller the triangles; for example `k = 150` gives triangles up to 223 m inside the locality and 1,484 m outside, and a cutoff of 74 m.}
 
-\item{resolution}{is a value for set the resolution of the locality raster. resolution 0.1  = 11.132 km, 0.009  = 1.00 km, 0.005  = 500 m, 0.0027  = 300 m, & 0.001 = 100 m.}
+\item{boundary_smooth}{distance in metres used to smooth the outline of the locality before the mesh is built (the outline is enlarged and reduced by this distance and simplified with this tolerance), default 100. INEGI outlines have vertices a few metres apart; without smoothing, a `cutoff` larger than that spacing deforms the outline and the interior of the locality is not refined. Use 0 to keep the outline as it is. Larger or more irregular localities may need a larger value.}
+
+\item{outer_m}{width in metres of the outer extension of the mesh around the locality (non-convex hull of the smoothed outline), default 3000. It moves the edge of the mesh away from the locality to avoid the boundary effect; there the triangles are up to `2 * 111320 / k` m.}
+
+\item{plot}{logical; if `TRUE` the mesh (`gg_mesh`) is printed.}
+
+\item{resolution}{is the side of the square cells in metres (for example 500 for cells of 500 x 500 m). The cells are built in EPSG:6372 (Mexico ITRF2008 / LCC). The three approaches use the same grid: a raster of `resolution` m over the locality (terra, EPSG:6372); "lattice" counts the cases in its cells, and "inlabru" and "simpson" predict on the centroids of the cells that touch the locality. In the three approaches the predicted intensity is given as cases expected per cell of `resolution` x `resolution` m and is also returned as that raster (`pred_raster`). Before version 0.2.0 it was given in decimal degrees: values below 1 stop the function with a message.}
 
 \item{aproximation}{aproximation is the aproximation of the joint posterior of the marginals and hyperparameter. The options are "adaptative", "gaussian", "simplified.laplace" & "laplace".}
 
@@ -43,7 +52,7 @@ spatial_lgcp(
 
 \item{approach}{is algorithm for spatial Log Gaussian Cox Process. The option are "lattice", "inlabru" & "simpson" according to Illian 2012, Bachl et al 2018 & Simpson et al 2016,respectively.}
 
-\item{cell_size}{is the sample number per location (area of locality/n)}
+\item{cell_size}{deprecated and ignored. The approach "simpson" now predicts on the centroids of the cells of `resolution` m, as "lattice" and "inlabru".}
 
 \item{name}{is the name of the palette.}
 }
@@ -52,4 +61,12 @@ a list with several object.
 }
 \description{
 The spatial_lgcp has the objective of performing the spatial analysis with the log gaussian cox process model in order to predict the intensity of cases in urban and metropolitan endemic dengue locations in Mexico.
+}
+\details{
+The locality, the cases and the mesh are projected to EPSG:6372
+  (Mexico ITRF2008 / LCC, metres), so the triangles of the mesh, the cells
+  and the areas of integration are in metres. The outputs with coordinates
+  (`pred`, `lambda_sf`, `pred_sf`, `loc`) are returned in EPSG:4326. The
+  size of the mesh (nodes and sides of the triangles in metres) is printed
+  and returned in `mesh_info`.
 }

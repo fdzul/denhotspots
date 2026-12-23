@@ -1,5 +1,45 @@
 # denhotspots (development version)
 
+* `spatial_lgcp()`: `resolution` is now the side of the cell in metres (for
+  example 500 for cells of 500 x 500 m), built in EPSG:6372; before it was in
+  decimal degrees. Values below 1 stop the function with a message. In the
+  approach "lattice" the cell area is in km2 and the intensity is the number
+  of cases expected per cell.
+* `spatial_lgcp()`: the mesh is built in metres (EPSG:6372) with
+  `fmesher::fm_mesh_2d_inla()`; `deneggs::mesh()`, which fixed the sides in
+  degrees, is no longer used. `k` keeps the control of `deneggs::mesh()` with
+  one number, now in metres (`max.edge = c(0.3, 2) * 111320 / k`,
+  `cutoff = 0.1 * 111320 / k`). The size of the mesh is printed and returned
+  in `mesh_info`, with the median and largest side of the triangles inside and
+  outside the locality.
+* `spatial_lgcp()`: new arguments `boundary_smooth` (default 100 m) and
+  `outer_m` (default 3000 m). The outline of the locality is smoothed before
+  the mesh is built and an explicit outer boundary is added; INEGI outlines
+  have vertices a few metres apart, and with a `cutoff` (`0.1 * 111320 / k`) above that spacing the
+  interior of the locality was not refined (in Aguascalientes the mesh jumped
+  from triangles of ~1,400 m to 135 m between `max_edge[1]` = 136 and 135).
+* `spatial_lgcp()`: in the approaches "inlabru" and "simpson" the intensity is
+  now given as cases expected per cell of `resolution` x `resolution` m, as in
+  "lattice" (before it was the intensity per squared degree). The three
+  approaches share one grid, a terra raster of `resolution` m over the locality
+  (EPSG:6372): "lattice" counts the cases in its cells and "inlabru" and
+  "simpson" predict on the centroids of the same cells, so the cells of the
+  three maps coincide; each approach returns the prediction as that raster
+  (`pred_raster`). `cell_size` is no longer used (before "simpson" predicted on
+  points of `sf::st_sample()`, with a spacing set by the area and a random
+  offset that changed in each run); the maps of "inlabru" and "simpson"
+  are drawn in metres with the outline of the locality. In "simpson" the upper
+  limit `pred_ul` is now the 0.975 quantile (it repeated the 0.025 quantile).
+* `spatial_lgcp()`: the outputs of the three approaches (`pred`, `lambda_sf`,
+  `pred_df` and `pred_sf`) have the column `year`, taken from the date of onset
+  of symptoms; the new argument `onset` (default `"onset"`) names that column,
+  as `longitude` and `latitude` name the coordinates (before only "simpson"
+  had `year`, from a column `onset` fixed in the code, and it failed with no
+  clear message when that column was missing). If the cases span more than one year, `year` is `NA` with a warning.
+* `spatial_lgcp()`: the approach "inlabru" uses `sf` input (inlabru >= 2.12
+  no longer accepts `sp`), predicts on `fmesher::fm_pixels()` (inlabru's
+  `pixels()` was removed) and returns a ggplot map (no plotly). The element
+  `loc_sp` of the output is now `loc`, the `sf` locality.
 * `knox_test()` uses the argument names shared with `transmission_chains_map()`
   and `densnv::mp_active_foci()`: `spatial_scale` and `temporal_scale` (their
   abbreviations `ds` and `dt` are still accepted) and `n_sim` (was `sym`;

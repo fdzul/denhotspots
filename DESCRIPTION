@@ -39,7 +39,6 @@ Suggests:
     mapgl,
     mapview,
     Matrix,
-    plotly,
     rsatscan,
     sp,
     terra,
