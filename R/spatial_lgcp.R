@@ -79,9 +79,9 @@ spatial_lgcp <- function(dataset, locality, cve_edo,
  
 
     if(nrow(locality) > 1){
-        loc <- locality |>
-            sf::st_union() |>
-            sf::st_as_sf()
+        # the geometry column must be named "geometry": inlabru matches it with
+        # the domain of the mesh (st_as_sf() names it "x")
+        loc <- sf::st_sf(geometry = sf::st_union(locality))
 
     } else {
         loc <-  locality
@@ -119,6 +119,9 @@ spatial_lgcp <- function(dataset, locality, cve_edo,
                      crs = 4326,
                      remove = FALSE)
     y <- y[loc,]
+    if (nrow(y) == 0) {
+        stop("There are no geocoded cases in the locality.", call. = FALSE)
+    }
 
     x <- sf::as_Spatial(from = y, cast = TRUE)
 

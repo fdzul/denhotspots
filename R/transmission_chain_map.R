@@ -154,27 +154,28 @@ transmission_chains_map <-function(geocoded_dataset,
         sf::st_transform(crs = 4326)
 
     # Step 5. load the Space-Time link ####
+    # the two cases of each link are taken from their rows: with a spatial join,
+    # n cases geocoded at the same point gave about n^3/2 rows
     st_link <- knox_res$space_time_link |>
         sf::st_set_crs(value = 4326)
+    od <- knox_res$st_link
 
     # Step 6. extract the dengue cases of space links ####
-    w <- z[st_link,] |>
-        dplyr::mutate(week = lubridate::epiweek(onset)) |>
-        dplyr::mutate(week_factor = ifelse(week <= 10, "1-10",
-                                           ifelse(week > 10 & week <= 20, "11-20",
-                                                  ifelse(week > 20 & week <= 25, "21-25",
-                                                         ifelse(week > 25 & week <= 30, "26-30",
-                                                                ifelse(week > 30 & week <= 35, "31-35",
-                                                                       ifelse(week > 35 & week <= 40, "36-40",
-                                                                              ifelse(week > 40 & week <= 45, "41-45",
-                                                                                     ifelse(week > 45 & week <= 53, "46-53",
-                                                                                            NA))))))))) %>%
-        dplyr::mutate(x = sf::st_coordinates(geometry)[,1],
-                      y = sf::st_coordinates(geometry)[,2])
+    w <- z[sort(unique(c(od$case_o, od$case_d))), ]
 
     # Step 7. add the week  to space-time link  ####
-    st_link_week <- sf::st_join(x = st_link,
-                                y = w[, c("week_factor")])
+    # week of the most recent case of the link; the links between cases at the
+    # same point have no length and the repeated lines are drawn once
+    last_case <- ifelse(as.numeric(z$onset[od$case_o]) > as.numeric(z$onset[od$case_d]),
+                        od$case_o, od$case_d)
+    st_link_week <- st_link |>
+        dplyr::mutate(week_factor = z$week_factor[last_case])
+    flip <- od$Xo > od$Xd | (od$Xo == od$Xd & od$Yo > od$Yd)
+    line <- data.frame(xa = ifelse(flip, od$Xd, od$Xo), ya = ifelse(flip, od$Yd, od$Yo),
+                       xb = ifelse(flip, od$Xo, od$Xd), yb = ifelse(flip, od$Yo, od$Yd),
+                       week_factor = st_link_week$week_factor)
+    st_link_week <- st_link_week[!duplicated(line) &
+                                     !(line$xa == line$xb & line$ya == line$yb), ]
 
     # Step 8. layers of the map ####
     # window of active transmission: active_transmission_days days up to ref_date

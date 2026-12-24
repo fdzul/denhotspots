@@ -1,5 +1,15 @@
 # denhotspots (development version)
 
+* `spatial_lgcp()`: the approach "inlabru" works again with several localities
+  (metropolitan areas); it stopped with "Sampler #1 with names (x) has no
+  matching domains (geometry)". A locality without geocoded cases now stops the
+  function with a clear message.
+* `transmission_chains_map()`: the links no longer go through a spatial join,
+  which multiplied the lines when many cases are geocoded at the same point
+  (the function did not finish or the map was too large). Each link has the
+  week of its most recent case and repeated lines are drawn once.
+* `knox_test()`: `st_link` also gives the rows of the two cases of each link
+  (`case_o`, `case_d`).
 * `spatial_lgcp()`: `resolution` is now the side of the cell in metres (for
   example 500 for cells of 500 x 500 m), built in EPSG:6372; before it was in
   decimal degrees. Values below 1 stop the function with a message. In the

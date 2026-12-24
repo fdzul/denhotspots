@@ -40,7 +40,8 @@
 #'       \item{pairs_time}{pairs of cases close in time.}
 #'     }
 #'   - `st_link`, a data frame with one row per space-time link and the
-#'     coordinates of its two cases (`Xo`, `Yo`, `Xd`, `Yd`).
+#'     coordinates of its two cases (`Xo`, `Yo`, `Xd`, `Yd`) and their rows in
+#'     `x` (`case_o`, `case_d`).
 #'   - `x`, the cases with the planar coordinates.
 #'   - `space_time_link`, an sf object (LINESTRING, EPSG:4326) with the
 #'     space-time links.
@@ -110,7 +111,8 @@ knox_test <- function(x, crs = 6372, temporal_scale, spatial_scale, n_sim, sp_li
 
     # step 3. the origin-destination dataset of the space-time links ####
     st_link <- data.frame(Xo = x$x[res$i], Yo = x$y[res$i],
-                          Xd = x$x[res$j], Yd = x$y[res$j])
+                          Xd = x$x[res$j], Yd = x$y[res$j],
+                          case_o = res$i, case_d = res$j)
 
     # step 4. built the space-time link ####
     if(is.null(crs)){

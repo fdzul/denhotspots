@@ -67,7 +67,8 @@ A list with four elements:
       \item{pairs_time}{pairs of cases close in time.}
     }
   - `st_link`, a data frame with one row per space-time link and the
-    coordinates of its two cases (`Xo`, `Yo`, `Xd`, `Yd`).
+    coordinates of its two cases (`Xo`, `Yo`, `Xd`, `Yd`) and their rows in
+    `x` (`case_o`, `case_d`).
   - `x`, the cases with the planar coordinates.
   - `space_time_link`, an sf object (LINESTRING, EPSG:4326) with the
     space-time links.
